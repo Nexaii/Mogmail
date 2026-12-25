@@ -56,7 +56,8 @@ public sealed class ToolbarWindow : Window
     {
         var addon = GetLetterListAddon();
         if (addon == null || !addon->IsVisible) return false;
-        return !IsLetterEditorVisible();
+        if (IsAddonVisible(AddonNames.LetterEditor)) return false;
+        return !IsAddonVisible(AddonNames.LetterViewer) || !AllRunsIdle();
     }
 
     public override void PreDraw()
@@ -273,11 +274,11 @@ public sealed class ToolbarWindow : Window
     {
         if (!Plugin.ClientState.IsLoggedIn) return false;
         if (!Plugin.Instance.Mailbox.IsAvailable) return false;
-        if (!Plugin.Instance.ClaimQueue.IsIdle) return false;
-        if (!Plugin.Instance.PopQueue.IsIdle) return false;
-        if (!Plugin.Instance.ReadAll.IsIdle) return false;
-        return true;
+        return AllRunsIdle();
     }
+
+    private static bool AllRunsIdle() =>
+        Plugin.Instance.ClaimQueue.IsIdle && Plugin.Instance.PopQueue.IsIdle && Plugin.Instance.ReadAll.IsIdle;
 
     private static IReadOnlyList<int> BuildCandidates(ClaimAction action, bool includeGM)
     {
@@ -325,9 +326,9 @@ public sealed class ToolbarWindow : Window
         return Plugin.GameGui.GetAddonByName<AtkUnitBase>(AddonNames.LetterList, 1);
     }
 
-    private static unsafe bool IsLetterEditorVisible()
+    private static unsafe bool IsAddonVisible(string name)
     {
-        var addon = Plugin.GameGui.GetAddonByName<AtkUnitBase>(AddonNames.LetterEditor, 1);
+        var addon = Plugin.GameGui.GetAddonByName<AtkUnitBase>(name, 1);
         return addon != null && addon->IsVisible;
     }
 

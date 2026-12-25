@@ -2,6 +2,8 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.ImGuiFileDialog;
+using Dalamud.Interface.Utility;
+using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Mogmail.Common;
 using Mogmail.Diagnostics;
@@ -21,16 +23,20 @@ public class InfoWindow : Window
     public const string SupportUrl = "https://ko-fi.com/nexai";
     public const string IssuesUrl = "https://github.com/Nexaii/Mogmail/issues";
 
-    private static readonly string[] KindLabels = { "Fixed", "Added", "Changed" };
     private static readonly string[] LetterLabels = { "From", "To", "Subject" };
+    private static readonly (float Y, float Width)[] InkBars = [(12f, 0.3f), (20f, 0.22f), (28f, 0.42f), (46f, 0.92f), (54f, 0.86f), (62f, 0.55f)];
     private const int VersionsPerPage = 10;
+    private const float EnvelopeHoldMs = 250f;
+    private const float EnvelopeTotalMs = 1630f;
 
     private readonly FileDialogManager _fileDialogManager;
     private readonly bool[] _versionOpen;
     private InfoTab? _pendingTab;
     private int _changelogPage;
-    private float _kindColumnWidth;
     private float _separatorWidth;
+    private float _envelopeMs;
+    private int _creditsLastFrame;
+    private float _cardHeight;
 
     private static string WindowTitle()
     {
@@ -87,9 +93,6 @@ public class InfoWindow : Window
 
     private void DrawChangelogTab()
     {
-        _kindColumnWidth = 0f;
-        foreach (var label in KindLabels)
-            _kindColumnWidth = System.Math.Max(_kindColumnWidth, ImGui.CalcTextSize(label).X);
         _separatorWidth = ImGui.CalcTextSize("·").X;
 
         int total = Changelog.Versions.Length;
@@ -163,37 +166,8 @@ public class InfoWindow : Window
         float end = ImGui.GetCursorScreenPos().Y;
         drawList.ChannelsSetCurrent(0);
         drawList.AddRectFilled(start, new Vector2(start.X + width, end),
-            ImGui.ColorConvertFloat4ToU32(new Vector4(1f, 1f, 1f, 0.03f)), 4f);
+            ImGui.GetColorU32(new Vector4(1f, 1f, 1f, 0.03f)), 4f);
         drawList.ChannelsMerge();
-    }
-
-    private void DrawKindGroup(Changelog.Entry[] entries, int start, int count)
-    {
-        var style = ImGui.GetStyle();
-        float startX = ImGui.GetCursorPosX();
-        float bodyX = startX + _kindColumnWidth + _separatorWidth + style.ItemInnerSpacing.X * 4f;
-
-        for (int i = 0; i < count; i++)
-        {
-            var entry = entries[start + i];
-
-            if (i == 0)
-            {
-                ImGui.PushStyleColor(ImGuiCol.Text, style.Colors[(int)ImGuiCol.TextDisabled]);
-                ImGui.TextUnformatted(KindLabels[(int)entry.Kind]);
-                ImGui.PopStyleColor();
-                ImGui.SameLine(0f, 0f);
-            }
-
-            ImGui.SetCursorPosX(startX + _kindColumnWidth + style.ItemInnerSpacing.X * 2f);
-            ImGui.TextUnformatted("·");
-
-            ImGui.SameLine(0f, 0f);
-            ImGui.SetCursorPosX(bodyX);
-            ImGui.PushTextWrapPos(0f);
-            ImGui.TextUnformatted(entry.Text);
-            ImGui.PopTextWrapPos();
-        }
     }
 
     private void DrawVersionFold(int index)
@@ -257,13 +231,15 @@ public class InfoWindow : Window
             var bodyStart = BeginBand();
 
             ImGui.Indent(indent);
-            for (int i = 0; i < version.Entries.Length;)
+            float lineX = ImGui.GetCursorPosX() + _separatorWidth + style.ItemInnerSpacing.X * 2f;
+            foreach (var line in version.Lines)
             {
-                int run = 1;
-                while (i + run < version.Entries.Length
-                    && version.Entries[i + run].Kind == version.Entries[i].Kind) run++;
-                DrawKindGroup(version.Entries, i, run);
-                i += run;
+                ImGui.TextUnformatted("·");
+                ImGui.SameLine(0f, 0f);
+                ImGui.SetCursorPosX(lineX);
+                ImGui.PushTextWrapPos(0f);
+                ImGui.TextUnformatted(line);
+                ImGui.PopTextWrapPos();
             }
             ImGui.Unindent(indent);
 
@@ -280,50 +256,154 @@ public class InfoWindow : Window
 
     private void DrawCreditsTab()
     {
-        var style = ImGui.GetStyle();
+        int frame = ImGui.GetFrameCount();
+        if (_creditsLastFrame != frame - 1) _envelopeMs = 0f;
+        _creditsLastFrame = frame;
+        _envelopeMs = System.Math.Min(_envelopeMs + ImGui.GetIO().DeltaTime * 1000f, EnvelopeTotalMs);
+
         ImGui.Dummy(new Vector2(0f, 2f));
-
-        const float sidebarWidth = 190f;
-        if (ImGui.BeginChild("CreditsSidebar", new Vector2(sidebarWidth, 0f), false))
-        {
-            DrawPluginIcon(sidebarWidth - style.WindowPadding.X * 2f);
-            ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y * 2f));
-
-            var buttonSize = new Vector2(ImGui.GetContentRegionAvail().X, 0f);
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-            if (ImGui.Button("Report an Issue", buttonSize))
-                OpenLink(IssuesUrl);
-            if (ImGui.Button("Support the Plugin", buttonSize))
-                OpenLink(SupportUrl);
-            ImGui.PopStyleColor();
-        }
-        ImGui.EndChild();
-
-        ImGui.SameLine();
         if (ImGui.BeginChild("CreditsBody", new Vector2(0f, 0f), false))
         {
+            float t = _envelopeMs - EnvelopeHoldMs;
+            bool playing = _envelopeMs < EnvelopeTotalMs;
+            float scale = ImGuiHelpers.GlobalScale;
+            var bodyMin = ImGui.GetCursorScreenPos();
+            var bodySize = ImGui.GetContentRegionAvail();
+
+            float envelopeWidth = System.MathF.Min(240f * scale, bodySize.X * 0.46f);
+            var envelopeSize = new Vector2(envelopeWidth, envelopeWidth * 0.6f);
+            float envelopeTop = System.MathF.Max(0f, System.MathF.Min(118f * scale, bodySize.Y - envelopeSize.Y - 40f * scale));
+            var envelopeMin = bodyMin + new Vector2((bodySize.X - envelopeSize.X) * 0.5f, envelopeTop);
+
+            var paperSize = envelopeSize - new Vector2(24f * scale, 16f * scale);
+            float rise = 1f - System.MathF.Pow(1f - Progress(t, 440f, 860f), 3f);
+            var paperMin = envelopeMin + new Vector2(12f * scale, 8f * scale - rise * paperSize.Y * 0.66f);
+            float grow = EaseInOut(Progress(t, 900f, 1260f));
+            var letterMin = Vector2.Lerp(paperMin, bodyMin, grow);
+            var letterSize = Vector2.Lerp(paperSize, new Vector2(bodySize.X, _cardHeight), grow);
+
+            if (playing)
+            {
+                DrawEnvelope(envelopeMin, envelopeSize, t, false);
+                if (grow == 0f) DrawLetterPaper(letterMin, letterSize, t);
+                ImGui.PushClipRect(letterMin, letterMin + letterSize, true);
+            }
+
             for (int i = 0; i < Credits.Rows.Length; i++)
-                DrawCreditCard(i);
+            {
+                float height = DrawCreditCard(i, Progress(t, 1120f, 1380f));
+                if (i == 0) _cardHeight = height;
+            }
+
+            if (playing)
+            {
+                ImGui.PopClipRect();
+                DrawEnvelope(envelopeMin, envelopeSize, t, true);
+                if (grow > 0f) DrawLetterPaper(letterMin, letterSize, t);
+            }
         }
         ImGui.EndChild();
     }
 
-    private void DrawPluginIcon(float maxWidth)
+    private static void DrawEnvelope(Vector2 min, Vector2 size, float t, bool front)
     {
-        var icon = Plugin.TextureProvider
-            .GetFromFile(System.IO.Path.Combine(
-                Plugin.PluginInterface.AssemblyLocation.DirectoryName!, "Assets", "icon.png"))
-            .GetWrapOrDefault();
+        float fade = 1f - Progress(t, 860f, 1120f);
+        if (fade <= 0f) return;
 
-        if (icon == null) return;
+        var colors = ImGui.GetStyle().Colors;
+        var drawList = ImGui.GetWindowDrawList();
+        var windowBg = colors[(int)ImGuiCol.WindowBg] with { W = 1f };
+        var separator = colors[(int)ImGuiCol.Separator];
+        uint edge = Faded(separator, fade);
 
-        float scale = System.Math.Min(1f, maxWidth / icon.Size.X);
-        var drawSize = new Vector2(icon.Size.X * scale, icon.Size.Y * scale);
+        float drop = Progress(t, 860f, 1160f);
+        var topLeft = min + new Vector2(0f, drop * drop * drop * 40f * ImGuiHelpers.GlobalScale);
+        var topRight = topLeft + new Vector2(size.X, 0f);
+        var bottomLeft = topLeft + new Vector2(0f, size.Y);
+        var bottomRight = topLeft + size;
 
-        float offset = (ImGui.GetContentRegionAvail().X - drawSize.X) * 0.5f;
-        if (offset > 0f) ImGui.SetCursorPosX(ImGui.GetCursorPosX() + offset);
-        ImGui.Image(icon.Handle, drawSize);
+        float flap = Progress(t, 180f, 480f);
+        var flapTip = topLeft + new Vector2(size.X * 0.5f, (1f - 2f * EaseInOut(flap)) * size.Y * 0.56f);
+        bool flapOpen = flapTip.Y <= topLeft.Y;
+        var flapLit = Vector4.Lerp(separator, colors[(int)ImGuiCol.CheckMark], System.MathF.Sin(System.MathF.PI * flap));
+        uint flapEdge = Faded(flapLit, fade);
+
+        if (!front)
+        {
+            uint inside = Faded((windowBg * 0.6f) with { W = 1f }, fade);
+            drawList.AddRectFilled(topLeft, bottomRight, inside);
+            drawList.AddRect(topLeft, bottomRight, edge);
+            if (flapOpen)
+            {
+                drawList.AddTriangleFilled(topRight, topLeft, flapTip, inside);
+                drawList.AddTriangle(topRight, topLeft, flapTip, flapEdge);
+            }
+            return;
+        }
+
+        var pocketTip = topLeft + new Vector2(size.X * 0.5f, size.Y * 0.56f);
+        var foldTip = topLeft + new Vector2(size.X * 0.5f, size.Y * 0.64f);
+        var bottomMid = topLeft + new Vector2(size.X * 0.5f, size.Y);
+        uint body = Faded(Opaque(colors[(int)ImGuiCol.FrameBg], windowBg), fade);
+        drawList.AddQuadFilled(topLeft, pocketTip, bottomMid, bottomLeft, body);
+        drawList.AddQuadFilled(pocketTip, topRight, bottomRight, bottomMid, body);
+        drawList.AddLine(topLeft, pocketTip, edge);
+        drawList.AddLine(pocketTip, topRight, edge);
+        drawList.AddLine(bottomLeft, foldTip, edge);
+        drawList.AddLine(bottomRight, foldTip, edge);
+        drawList.AddRect(topLeft, bottomRight, edge);
+
+        if (!flapOpen)
+        {
+            drawList.AddTriangleFilled(topLeft, topRight, flapTip, Faded(Opaque(colors[(int)ImGuiCol.FrameBgHovered], windowBg), fade));
+            drawList.AddTriangle(topLeft, topRight, flapTip, flapEdge);
+        }
+
+        float seal = 1f - Progress(t, 100f, 260f);
+        if (seal <= 0f) return;
+
+        var sealCenter = flapOpen ? new Vector2(flapTip.X, topLeft.Y) : flapTip;
+        float radius = 10f * ImGuiHelpers.GlobalScale * (1f + (1f - seal) * 0.3f);
+        drawList.AddCircleFilled(sealCenter, radius, Faded(colors[(int)ImGuiCol.CheckMark], seal * fade));
+        drawList.AddCircle(sealCenter, radius * 0.58f, Faded(windowBg, 0.55f * seal * fade));
     }
+
+    private static void DrawLetterPaper(Vector2 min, Vector2 size, float t)
+    {
+        float paper = 1f - Progress(t, 1160f, 1380f);
+        if (paper <= 0f) return;
+
+        var colors = ImGui.GetStyle().Colors;
+        var drawList = ImGui.GetWindowDrawList();
+        float scale = ImGuiHelpers.GlobalScale;
+        var windowBg = colors[(int)ImGuiCol.WindowBg] with { W = 1f };
+        var max = min + size;
+        drawList.AddRectFilled(min, max, Faded(Vector4.Lerp(windowBg, Vector4.One, 0.03f), paper), 4f);
+        drawList.AddRect(min, max, Faded(colors[(int)ImGuiCol.Separator], paper), 4f);
+
+        float ink = 1f - Progress(t, 920f, 1100f);
+        if (ink <= 0f) return;
+
+        uint inkColor = Faded(colors[(int)ImGuiCol.TextDisabled], 0.45f * ink);
+        float inkLeft = min.X + 10f * scale;
+        float inkWidth = size.X - 20f * scale;
+        foreach (var bar in InkBars)
+        {
+            float y = min.Y + bar.Y * scale;
+            drawList.AddRectFilled(new Vector2(inkLeft, y), new Vector2(inkLeft + inkWidth * bar.Width, y + 3f * scale), inkColor);
+        }
+
+        float ruleY = min.Y + 38f * scale;
+        drawList.AddLine(new Vector2(inkLeft, ruleY), new Vector2(inkLeft + inkWidth, ruleY), Faded(colors[(int)ImGuiCol.Separator], ink));
+    }
+
+    private static float Progress(float t, float from, float to) => System.Math.Clamp((t - from) / (to - from), 0f, 1f);
+
+    private static float EaseInOut(float p) => p < 0.5f ? 4f * p * p * p : 1f - System.MathF.Pow(-2f * p + 2f, 3f) * 0.5f;
+
+    private static Vector4 Opaque(Vector4 color, Vector4 under) => Vector4.Lerp(under, color, color.W) with { W = 1f };
+
+    private static uint Faded(Vector4 color, float alpha) => ImGui.ColorConvertFloat4ToU32(color with { W = color.W * alpha });
 
     public static void OpenLink(string url)
     {
@@ -342,10 +422,11 @@ public class InfoWindow : Window
         }
     }
 
-    private void DrawCreditCard(int index)
+    private float DrawCreditCard(int index, float alpha)
     {
         var row = Credits.Rows[index];
         var style = ImGui.GetStyle();
+        using var fade = ImRaii.PushStyle(ImGuiStyleVar.Alpha, alpha * style.Alpha);
 
         if (index > 0)
             ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y));
@@ -353,7 +434,7 @@ public class InfoWindow : Window
         float width = ImGui.GetContentRegionAvail().X;
         float padding = style.FramePadding.X * 2f;
         float wrapX = ImGui.GetCursorPosX() + width - padding;
-        uint lineColor = ImGui.ColorConvertFloat4ToU32(style.Colors[(int)ImGuiCol.Separator]);
+        uint lineColor = ImGui.GetColorU32(ImGuiCol.Separator);
         var letterStart = BeginBand();
         ImGui.Dummy(new Vector2(0f, style.FramePadding.Y));
 
@@ -377,10 +458,11 @@ public class InfoWindow : Window
 
         ImGui.Dummy(new Vector2(0f, style.FramePadding.Y));
         EndBand(letterStart, width);
-        ImGui.GetWindowDrawList().AddRect(letterStart,
-            new Vector2(letterStart.X + width, ImGui.GetCursorScreenPos().Y), lineColor, 4f);
+        float bottom = ImGui.GetCursorScreenPos().Y;
+        ImGui.GetWindowDrawList().AddRect(letterStart, new Vector2(letterStart.X + width, bottom), lineColor, 4f);
 
         ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y));
+        return bottom - letterStart.Y;
     }
 
     private static void DrawLetterRow(string label, string value, float valueX)

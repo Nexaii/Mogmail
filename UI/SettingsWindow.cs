@@ -15,6 +15,7 @@ public sealed class SettingsWindow : Window
 
     private readonly ISettingsTab[] _tabs;
     private readonly TitleBarButton _supportButton;
+    private readonly TitleBarButton _reportButton;
     private readonly TitleBarButton _infoButton;
 
     public SettingsWindow(InfoWindow infoWindow) : base("Mogmail##MogmailSettings")
@@ -43,6 +44,16 @@ public sealed class SettingsWindow : Window
             AvailableClickthrough = true,
         };
 
+        _reportButton = new TitleBarButton
+        {
+            Icon = FontAwesomeIcon.Bug,
+            ShowTooltip = () => ImGui.SetTooltip("Report an issue"),
+            Priority = 1,
+            IconOffset = new Vector2(1.5f, 1),
+            Click = _ => InfoWindow.OpenLink(InfoWindow.IssuesUrl),
+            AvailableClickthrough = true,
+        };
+
         _infoButton = new TitleBarButton
         {
             Icon = FontAwesomeIcon.InfoCircle,
@@ -53,6 +64,7 @@ public sealed class SettingsWindow : Window
         };
 
         TitleBarButtons.Add(_supportButton);
+        TitleBarButtons.Add(_reportButton);
         TitleBarButtons.Add(_infoButton);
     }
 

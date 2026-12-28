@@ -8,6 +8,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Mogmail.Constants;
+using Mogmail.Localization;
 using Mogmail.Managers;
 using Mogmail.Models;
 
@@ -164,12 +165,7 @@ public sealed class ToolbarWindow : Window
 
         ImGui.SetNextWindowPos(anchor, ImGuiCond.Always, pivot);
         using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, _userWindowPadding))
-        using (ImRaii.Tooltip())
-        {
-            ImGui.TextUnformatted(spec.Label);
-            using (ImRaii.PushColor(ImGuiCol.Text, Theme.ColorSubdued))
-                ImGui.TextUnformatted(spec.Description);
-        }
+            Theme.ShowTooltip(spec.Label, spec.Description);
     }
 
     private static void SuppressTooltipsBriefly()
@@ -205,58 +201,58 @@ public sealed class ToolbarWindow : Window
     {
         ButtonId.Take => new ButtonSpec(
             "btn_take",
-            "Take",
+            Strings.Toolbar_Take,
             FontAwesomeIcon.EnvelopeOpenText,
             Theme.ColorSuccess,
-            "Left-click: Claim attachments.\nRight-click: Claim then delete.",
+            Strings.Toolbar_TakeHelp,
             OnTakeClicked,
             OnRightClick: OnTakeAndDeleteClicked),
         ButtonId.ReadAll => new ButtonSpec(
             "btn_readall",
-            "Read All",
+            Strings.Toolbar_ReadAll,
             FontAwesomeIcon.EnvelopeOpen,
             Theme.ColorAccent,
-            "Left-click: Mark all as read.\nRight-click: Mark all as read then delete.",
+            Strings.Toolbar_ReadAllHelp,
             OnReadAllClicked,
             OnRightClick: OnReadAllAndDeleteClicked),
         ButtonId.Delete => new ButtonSpec(
             "btn_delete",
-            "Delete",
+            Strings.Toolbar_Delete,
             FontAwesomeIcon.Times,
             Theme.ColorDanger,
-            "Delete all read mail.",
+            Strings.Toolbar_DeleteHelp,
             OnDeleteClicked),
         ButtonId.PopNow => new ButtonSpec(
             "btn_popnow",
-            "Pop",
+            Strings.Toolbar_Pop,
             FontAwesomeIcon.BoxOpen,
             Theme.ColorSuccess,
-            "Pop items now. Also: /mogmail pop",
+            Strings.Toolbar_PopHelp,
             OnPopNowClicked),
         ButtonId.AutoPopToggle => new ButtonSpec(
             "btn_autopop",
-            Plugin.Config.AutoPopAfterTake ? "Auto Pop: On" : "Auto Pop: Off",
+            Plugin.Config.AutoPopAfterTake ? Strings.Toolbar_AutoPopOn : Strings.Toolbar_AutoPopOff,
             Plugin.Config.AutoPopAfterTake ? FontAwesomeIcon.ToggleOn : FontAwesomeIcon.ToggleOff,
             Plugin.Config.AutoPopAfterTake ? Theme.ColorSuccess : Theme.ColorSubdued,
-            "Automatically pop items after Take.",
+            Strings.Toolbar_AutoPopHelp,
             OnAutoPopToggleClicked,
             AlwaysEnabled: true),
         ButtonId.CycleOrientation => new ButtonSpec(
             "btn_cycle",
-            "Side",
+            Strings.Toolbar_Side,
             Plugin.Config.ToolbarAttach == ToolbarAttach.SnappedRight
                 ? FontAwesomeIcon.ChevronLeft
                 : FontAwesomeIcon.ChevronRight,
             Theme.ColorNeutral,
-            "Toggle toolbar side.",
+            Strings.Toolbar_SideHelp,
             OnCycleOrientationClicked,
             AlwaysEnabled: true),
         ButtonId.Settings => new ButtonSpec(
             "btn_settings",
-            "Settings",
+            Strings.Toolbar_Settings,
             FontAwesomeIcon.Cog,
             Theme.ColorNeutral,
-            "Open settings.",
+            Strings.Toolbar_SettingsHelp,
             OnSettingsClicked,
             AlwaysEnabled: true),
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, null),
@@ -337,10 +333,10 @@ public sealed class ToolbarWindow : Window
         var candidates = BuildCandidates(ClaimAction.Take, includeGM: false);
         if (candidates.Count == 0)
         {
-            Common.Chat.Result("no letters with attachments to claim.");
+            Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_NoAttachments)));
             return;
         }
-        Plugin.Instance.ClaimQueue.StartTake("Take Attachment(s)", candidates);
+        Plugin.Instance.ClaimQueue.StartTake(new RunLabel(nameof(Strings.Run_TakeAttachments)), candidates);
     }
 
     private void OnTakeAndDeleteClicked()
@@ -348,13 +344,13 @@ public sealed class ToolbarWindow : Window
         var candidates = BuildCandidates(ClaimAction.Take, includeGM: false);
         if (candidates.Count == 0)
         {
-            Common.Chat.Result("no letters with attachments to claim.");
+            Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_NoAttachments)));
             return;
         }
 
         if (!Plugin.Config.ConfirmBeforeDelete)
         {
-            Plugin.Instance.ClaimQueue.StartTakeAndDelete("Take + Delete", candidates);
+            Plugin.Instance.ClaimQueue.StartTakeAndDelete(new RunLabel(nameof(Strings.Run_TakeAndDelete)), candidates);
             return;
         }
 
@@ -365,10 +361,10 @@ public sealed class ToolbarWindow : Window
                 var fresh = BuildCandidates(ClaimAction.Take, includeGM: false);
                 if (fresh.Count == 0)
                 {
-                    Common.Chat.Result("no letters with attachments to claim.");
+                    Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_NoAttachments)));
                     return;
                 }
-                Plugin.Instance.ClaimQueue.StartTakeAndDelete("Take + Delete", fresh);
+                Plugin.Instance.ClaimQueue.StartTakeAndDelete(new RunLabel(nameof(Strings.Run_TakeAndDelete)), fresh);
             });
     }
 
@@ -376,12 +372,12 @@ public sealed class ToolbarWindow : Window
 
     private static void OnReadAllClicked()
     {
-        Plugin.Instance.ReadAll.Start("Read All", deleteAfter: false);
+        Plugin.Instance.ReadAll.Start(new RunLabel(nameof(Strings.Run_ReadAll)), deleteAfter: false);
     }
 
     private static void OnReadAllAndDeleteClicked()
     {
-        Plugin.Instance.ReadAll.Start("Read All + Delete", deleteAfter: true);
+        Plugin.Instance.ReadAll.Start(new RunLabel(nameof(Strings.Run_ReadAllAndDelete)), deleteAfter: true);
     }
 
     private static void OnPopNowClicked() => Plugin.Instance.ArmPopInteractive("toolbar pop button");
@@ -444,7 +440,7 @@ public sealed class ToolbarWindow : Window
         var preview = BuildScopePreview(scope, includeGM);
         if (preview.LetterCount == 0)
         {
-            Common.Chat.Result($"{label}: no matching letters.");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_NoMatchingLetters), label.GameText()));
             return;
         }
         var predicate = BuildDeletePredicate(scope, includeGM);
@@ -452,13 +448,13 @@ public sealed class ToolbarWindow : Window
         Plugin.Instance.ClaimQueue.StartDelete(scope, label, predicate, budget);
     }
 
-    private static string ScopeLabel(ClaimAction scope) => scope switch
+    private static RunLabel ScopeLabel(ClaimAction scope) => scope switch
     {
-        ClaimAction.DeleteEmpty => "Delete (Empty)",
-        ClaimAction.DeleteReadEmpty => "Delete (Read & Empty)",
-        ClaimAction.DeleteSystem => "Delete (System)",
-        ClaimAction.DeleteAll => "Delete (All)",
-        _ => "Delete",
+        ClaimAction.DeleteEmpty => new RunLabel(nameof(Strings.Run_DeleteEmpty)),
+        ClaimAction.DeleteReadEmpty => new RunLabel(nameof(Strings.Run_DeleteReadEmpty)),
+        ClaimAction.DeleteSystem => new RunLabel(nameof(Strings.Run_DeleteSystem)),
+        ClaimAction.DeleteAll => new RunLabel(nameof(Strings.Run_DeleteAll)),
+        _ => new RunLabel(nameof(Strings.Run_Delete)),
     };
 
     private static Func<int, bool> BuildDeletePredicate(ClaimAction action, bool includeGM)

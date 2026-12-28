@@ -7,6 +7,7 @@ using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Mogmail.Common;
 using Mogmail.Diagnostics;
+using Mogmail.Localization;
 
 namespace Mogmail.UI;
 
@@ -23,7 +24,9 @@ public class InfoWindow : Window
     public const string SupportUrl = "https://ko-fi.com/nexai";
     public const string IssuesUrl = "https://github.com/Nexaii/Mogmail/issues";
 
-    private static readonly string[] LetterLabels = { "From", "To", "Subject" };
+    private static readonly string[] LetterLabels = { nameof(Strings.Info_From), nameof(Strings.Info_To), nameof(Strings.Info_Subject) };
+
+    private readonly Loc.Cached<int, int> _pageText = new();
     private static readonly (float Y, float Width)[] InkBars = [(12f, 0.3f), (20f, 0.22f), (28f, 0.42f), (46f, 0.92f), (54f, 0.86f), (62f, 0.55f)];
     private const int VersionsPerPage = 10;
     private const float EnvelopeHoldMs = 250f;
@@ -73,18 +76,18 @@ public class InfoWindow : Window
     {
         if (!ImGui.BeginTabBar("InfoTabs", ImGuiTabBarFlags.None)) return;
 
-        DrawTab("Changelog", InfoTab.Changelog, DrawChangelogTab);
-        DrawTab("Logs", InfoTab.Logs, DrawLogsTab);
-        DrawTab("Credits", InfoTab.Credits, DrawCreditsTab);
+        DrawTab(Strings.Info_TabChangelog, "changelog", InfoTab.Changelog, DrawChangelogTab);
+        DrawTab(Strings.Info_TabLogs, "logs", InfoTab.Logs, DrawLogsTab);
+        DrawTab(Strings.Info_TabCredits, "credits", InfoTab.Credits, DrawCreditsTab);
 
         ImGui.EndTabBar();
         _pendingTab = null;
     }
 
-    private void DrawTab(string label, InfoTab tab, System.Action body)
+    private void DrawTab(string label, string id, InfoTab tab, System.Action body)
     {
         var flags = _pendingTab == tab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
-        if (ImGui.BeginTabItem(label, flags))
+        if (ImGui.BeginTabItem($"{label}###{id}", flags))
         {
             body();
             ImGui.EndTabItem();
@@ -130,7 +133,7 @@ public class InfoWindow : Window
         if (ImGui.ArrowButton("clPrev", ImGuiDir.Left) && hasPrev) _changelogPage--;
         if (!hasPrev) ImGui.EndDisabled();
 
-        string label = $"Page {_changelogPage + 1} of {pageCount}";
+        string label = _pageText.Get(nameof(Strings.Info_Page), _changelogPage + 1, pageCount);
         float labelWidth = ImGui.CalcTextSize(label).X;
         float center = (ImGui.GetContentRegionAvail().X - labelWidth) * 0.5f;
 
@@ -441,11 +444,11 @@ public class InfoWindow : Window
         ImGui.Indent(padding);
         float labelWidth = 0f;
         foreach (var label in LetterLabels)
-            labelWidth = System.Math.Max(labelWidth, ImGui.CalcTextSize(label).X);
+            labelWidth = System.Math.Max(labelWidth, ImGui.CalcTextSize(Loc.Text(label)).X);
         float valueX = ImGui.GetCursorPosX() + labelWidth + style.ItemSpacing.X * 2f;
-        DrawLetterRow(LetterLabels[0], Name, valueX);
-        DrawLetterRow(LetterLabels[1], row.To, valueX);
-        DrawLetterRow(LetterLabels[2], row.Subject, valueX);
+        DrawLetterRow(Loc.Text(LetterLabels[0]), Name, valueX);
+        DrawLetterRow(Loc.Text(LetterLabels[1]), row.To, valueX);
+        DrawLetterRow(Loc.Text(LetterLabels[2]), row.Subject, valueX);
 
         var ruleStart = ImGui.GetCursorScreenPos();
         ImGui.GetWindowDrawList().AddLine(ruleStart, new Vector2(ruleStart.X + width - padding * 2f, ruleStart.Y), lineColor);

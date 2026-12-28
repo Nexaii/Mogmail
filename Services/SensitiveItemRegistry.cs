@@ -16,7 +16,7 @@ public enum SensitiveCategory
 
 public static class SensitiveItemRegistry
 {
-    private const uint FantasiaBaseId = 7596;
+    private const uint FantasiaBaseId = 6221;
 
     private static readonly string[] MsqSuffixes =
     {
@@ -37,27 +37,14 @@ public static class SensitiveItemRegistry
         " Journey I-VI",
     };
 
-    private static readonly Lazy<IReadOnlyDictionary<uint, Entry>> Cache = new(BuildCache);
+    private static readonly Lazy<IReadOnlyDictionary<uint, SensitiveCategory>> Cache = new(BuildCache);
 
-    public readonly record struct Entry(SensitiveCategory Category, string Name);
+    public static bool TryGetCategory(uint baseItemId, out SensitiveCategory category) =>
+        Cache.Value.TryGetValue(baseItemId, out category);
 
-    public static bool TryGetCategory(uint baseItemId, out SensitiveCategory category)
+    private static IReadOnlyDictionary<uint, SensitiveCategory> BuildCache()
     {
-        if (Cache.Value.TryGetValue(baseItemId, out var entry))
-        {
-            category = entry.Category;
-            return true;
-        }
-        category = default;
-        return false;
-    }
-
-    public static string GetName(uint baseItemId) =>
-        Cache.Value.TryGetValue(baseItemId, out var entry) ? entry.Name : $"item#{baseItemId}";
-
-    private static IReadOnlyDictionary<uint, Entry> BuildCache()
-    {
-        var map = new Dictionary<uint, Entry>();
+        var map = new Dictionary<uint, SensitiveCategory>();
         var sheet = Plugin.Data.GetExcelSheet<Item>(ClientLanguage.English);
         if (sheet == null)
         {
@@ -72,7 +59,7 @@ public static class SensitiveItemRegistry
 
             if (rowId == FantasiaBaseId)
             {
-                map[rowId] = new Entry(SensitiveCategory.Fantasia, "Phial of Fantasia");
+                map[rowId] = SensitiveCategory.Fantasia;
                 continue;
             }
 
@@ -80,9 +67,9 @@ public static class SensitiveItemRegistry
             if (string.IsNullOrEmpty(name)) continue;
             if (!name.StartsWith("Tales of Adventure: ", StringComparison.Ordinal)) continue;
 
-            if (TryMatchMsq(name)) { map[rowId] = new Entry(SensitiveCategory.MsqProgression, name); continue; }
-            if (TryMatchRetainer(name)) { map[rowId] = new Entry(SensitiveCategory.OneRetainersJourney, name); continue; }
-            if (TryMatchHerosJourney(name)) { map[rowId] = new Entry(SensitiveCategory.OneHerosJourney, name); continue; }
+            if (TryMatchMsq(name)) { map[rowId] = SensitiveCategory.MsqProgression; continue; }
+            if (TryMatchRetainer(name)) { map[rowId] = SensitiveCategory.OneRetainersJourney; continue; }
+            if (TryMatchHerosJourney(name)) { map[rowId] = SensitiveCategory.OneHerosJourney; continue; }
         }
 
         if (!map.ContainsKey(FantasiaBaseId))

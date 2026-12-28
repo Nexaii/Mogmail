@@ -6,7 +6,9 @@ using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using Mogmail.Diagnostics;
 using Mogmail.IPC;
+using Mogmail.Localization;
 using Mogmail.Managers;
+using Mogmail.Models;
 using Mogmail.Services;
 using Mogmail.UI;
 
@@ -60,6 +62,8 @@ public sealed class Plugin : IDalamudPlugin
     private readonly PopProgressOverlay _popProgressOverlay;
     private readonly SensitivePopConfirm _sensitivePopConfirm;
     private readonly ArchiveWindow _archiveWindow;
+    private readonly CommandInfo _command;
+    private int _commandVersion;
     private bool _disposed;
 
     public Plugin()
@@ -69,6 +73,7 @@ public sealed class Plugin : IDalamudPlugin
             ?? new Configuration { LastSeenWhatsNewRevision = Common.Changelog.Revision };
 
         Log.Init("Mogmail", PluginLog, () => false, () => string.Empty, string.Empty);
+        Loc.Apply();
         Common.Chat.Init("Mogmail", Chat);
 
         Mailbox = new MailboxService();
@@ -107,11 +112,11 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.UiBuilder.Draw += OnDraw;
         PluginInterface.UiBuilder.OpenConfigUi += OpenSettings;
         PluginInterface.UiBuilder.OpenMainUi += OpenSettings;
+        PluginInterface.LanguageChanged += OnLanguageChanged;
 
-        CommandManager.AddHandler(CommandName, new CommandInfo(OnCommand)
-        {
-            HelpMessage = "Open settings. Subcommands: pop (use inventory items), stop (abort runs), archive (open archive viewer).",
-        });
+        _command = new CommandInfo(OnCommand) { HelpMessage = Loc.GameText(nameof(Strings.Command_Help)) };
+        _commandVersion = Loc.Version;
+        CommandManager.AddHandler(CommandName, _command);
 
         Log.Info("[Mogmail] loaded");
 
@@ -143,6 +148,8 @@ public sealed class Plugin : IDalamudPlugin
         PluginInterface.UiBuilder.Draw -= OnDraw;
         PluginInterface.UiBuilder.OpenConfigUi -= OpenSettings;
         PluginInterface.UiBuilder.OpenMainUi -= OpenSettings;
+        PluginInterface.LanguageChanged -= OnLanguageChanged;
+        _settingsWindow.Dispose();
         _windowSystem.RemoveAllWindows();
 
         CommandManager.RemoveHandler(CommandName);
@@ -153,8 +160,15 @@ public sealed class Plugin : IDalamudPlugin
         Log.Shutdown();
     }
 
+    private static void OnLanguageChanged(string langCode) => Loc.Apply();
+
     private void OnDraw()
     {
+        if (_commandVersion != Loc.Version)
+        {
+            _command.HelpMessage = Loc.GameText(nameof(Strings.Command_Help));
+            _commandVersion = Loc.Version;
+        }
         _windowSystem.Draw();
         FileDialogManager.Draw();
     }
@@ -178,19 +192,19 @@ public sealed class Plugin : IDalamudPlugin
                 return;
             case "stop":
                 PopQueue.Disarm("user command");
-                PopQueue.Abort("user command");
-                ClaimQueue.Abort("user command");
+                PopQueue.Abort(new RunLabel(nameof(Strings.Reason_UserCommand)));
+                ClaimQueue.Abort(new RunLabel(nameof(Strings.Reason_UserCommand)));
                 return;
             case "archive":
                 if (!Config.EnableArchive)
                 {
-                    Common.Chat.Result("archive is disabled. Enable it in Settings > General > Archive.");
+                    Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_ArchiveDisabled)));
                     return;
                 }
                 OpenArchiveWindow();
                 return;
             default:
-                Common.Chat.Warn($"unknown subcommand \"{sub}\". Try: pop, stop, archive.");
+                Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_UnknownSubcommand), sub));
                 return;
         }
     }

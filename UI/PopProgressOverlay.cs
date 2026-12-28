@@ -5,12 +5,16 @@ using Dalamud.Interface.Colors;
 using Dalamud.Interface.Windowing;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Mogmail.Constants;
+using Mogmail.Localization;
+using Mogmail.Models;
 
 namespace Mogmail.UI;
 
 public sealed class PopProgressOverlay : Window
 {
     private const float VerticalGap = 4f;
+
+    private readonly Loc.Cached<int, int> _progressText = new();
 
     public PopProgressOverlay() : base("##MogmailPopProgress",
         ImGuiWindowFlags.NoDecoration
@@ -53,18 +57,18 @@ public sealed class PopProgressOverlay : Window
 
         ImGui.AlignTextToFramePadding();
         if (pop.IsArmed && pop.IsIdle)
-            ImGui.TextColored(ImGuiColors.DalamudYellow, "Pop armed");
+            ImGui.TextColored(ImGuiColors.DalamudYellow, Strings.Overlay_PopArmed);
         else
-            ImGui.TextColored(ImGuiColors.HealerGreen, $"Pop {pop.Processed}/{pop.Total}");
+            ImGui.TextColored(ImGuiColors.HealerGreen, _progressText.Get(nameof(Strings.Overlay_PopProgress), pop.Processed, pop.Total));
 
         ImGui.SameLine();
 
         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGuiColors.DalamudRed);
         ImGui.PushStyleColor(ImGuiCol.ButtonActive, ImGuiColors.DalamudRed);
-        if (ImGui.Button("Stop"))
+        if (ImGui.Button(Strings.Overlay_Stop))
         {
             if (pop.IsArmed) pop.Disarm("user cancelled");
-            if (!pop.IsIdle) pop.Abort("user cancelled");
+            if (!pop.IsIdle) pop.Abort(new RunLabel(nameof(Strings.Reason_UserCancelled)));
         }
         ImGui.PopStyleColor(2);
 

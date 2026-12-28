@@ -2,7 +2,7 @@
     "Author": "Nexai",
     "Name": "Mogmail",
     "InternalName": "Mogmail",
-    "AssemblyVersion": "1.3.1.0",
+    "AssemblyVersion": "1.4.0.0",
     "Description": "A better mail service. Bulk attachment claiming, bulk delete, and inventory pop.",
     "Punchline": "\"Nice mailbox. It would be a shame if someone... emptied it, kupo.\"",
     "ApplicableVersion": "any",
@@ -19,6 +19,8 @@
         "邮件",
         "莫古力邮件",
         "莫古力邮递",
+        "莫古邮件",
+        "邮差莫古力",
         "モグレタ",
         "モグレターモーグリ",
         "モグポスト"
@@ -30,5 +32,5 @@
     "ImageUrls": [],
     "IconUrl": "https://raw.githubusercontent.com/Nexaii/dalamud-plugins/main/assets/mogmail.png",
     "RepoUrl": "https://github.com/Nexaii/Mogmail",
-    "Changelog": "- Credits page changes.\n- Report an issue moved to the settings title bar.\n- The toolbar now hides while you read a letter, unless Mogmail is running."
+    "Changelog": "- Support for Simplified Chinese. Set it in Settings > General > Language.\n- Long tooltips now wrap.\n- The Archive window resets its size and place once.\n- Looking for help! I need the first line of a store gift letter in Chinese, Korean, German, or French, for gift echo.\n- Found a translation error? Report it with the bug icon in the settings title bar, or message me on Discord."
 }

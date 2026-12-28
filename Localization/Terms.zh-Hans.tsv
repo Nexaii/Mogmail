@@ -1,0 +1,45 @@
+en	term	source	banned	except
+letter|letters|mail	邮件	Addon 132; Addon 549	信件	
+Moogle Delivery Service	莫古邮件	Addon 420		
+delivery moogle	邮差莫古力	Addon 1114		
+mailbox	邮箱	Addon 1867		
+gil	金币	Addon 830; Addon 428		
+GM|GMs	游戏管理员	Addon 1809		
+friend|friends	好友	Addon 1807		
+attachment|attachments	附件	Addon 448; LogMessage 379		
+item|items	道具	Addon 355; Addon 428	物品	
+inventory|bags	背包	LogMessage 379		
+read	已读	Addon 429		General_EnableArchiveHelp
+unread	未读	Addon 428		
+minion|minions	宠物	ItemUICategory 81		
+barding|bardings	装甲	Item 6021		
+mount|mounts	坐骑	Addon 4964		
+master recipe book|master recipe books	秘籍	Item 7778		
+triple triad card|triple triad cards	九宫幻卡	ItemUICategory 86		
+folklore tome|folklore tomes	传承录	Item 12238		
+field notes	战果记录	Addon 13802; Item 30342		
+fashion accessories	时尚配饰	Addon 13671		
+orchestrion roll|orchestrion rolls	管弦乐琴乐谱	ItemUICategory 94		
+framer's kit|framer's kits	肖像教材	Item 37247		
+glasses	眼镜	Item 8704		
+company seal voucher|company seal vouchers	军票兑换券	Item 43564		
+occult record|occult records	调查记录	Item 51980		
+soul shard|soul shards	灵魂碎晶	Item 47751		
+phial of fantasia	幻想药	Item 6221		
+emote|emotes	情感动作	Addon 780		
+hairstyle|hairstyles	发型	Item 10084		
+riding map|riding maps	详细地图	Item 20569		
+wrapped gift	礼物箱	Item 51268		
+one retainer's journey	雇员冒险录	Item 17002		
+one hero's journey	冒险录	Item 20290		
+main scenario	主线任务	Addon 13357		
+subcommand|subcommands	次级指令	Addon 435		
+echo	默语	Addon 1912		
+hq	优质	Addon 493		
+collectable	收藏品	Addon 1055		
+body	正文	Addon 445		
+character	角色	Addon 230		
+category|categories	种类	Addon 612; Addon 7871		
+in combat	战斗	LogMessage 10968		
+trading	交易	Addon 204		
+registrable	收录	LogMessage 3430; LogMessage 4744		

@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_TabGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_TabPop" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="Settings_SupportTooltip" xml:space="preserve">
+    <value>Support Plugin</value>
+  </data>
+  <data name="Settings_ReportTooltip" xml:space="preserve">
+    <value>Report an issue</value>
+  </data>
+  <data name="Settings_InfoTooltip" xml:space="preserve">
+    <value>Changelog, logs, and credits</value>
+  </data>
+  <data name="General_Deletion" xml:space="preserve">
+    <value>Deletion</value>
+  </data>
+  <data name="General_ConfirmBeforeDelete" xml:space="preserve">
+    <value>Confirm before delete</value>
+  </data>
+  <data name="General_ConfirmBeforeDeleteHelp" xml:space="preserve">
+    <value>Show a confirm dialog before bulk delete and Take + Delete.</value>
+  </data>
+  <data name="General_IncludeGM" xml:space="preserve">
+    <value>Include GM letters</value>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>Notifications</value>
+  </data>
+  <data name="General_GiftEcho" xml:space="preserve">
+    <value>Echo gift sender's name to chat</value>
+  </data>
+  <data name="General_GiftEchoHelp" xml:space="preserve">
+    <value>When you claim attachments from a gift letter, print the original gift sender and the items to local echo chat.</value>
+  </data>
+  <data name="General_Archive" xml:space="preserve">
+    <value>Archive</value>
+  </data>
+  <data name="General_EnableArchive" xml:space="preserve">
+    <value>Enable archive</value>
+  </data>
+  <data name="General_EnableArchiveHelp" xml:space="preserve">
+    <value>Record received letters (header, attachments, gil, full body when read) per character. Local files only.</value>
+  </data>
+  <data name="General_OpenArchive" xml:space="preserve">
+    <value>Open Archive</value>
+  </data>
+  <data name="General_OpenArchiveHelp" xml:space="preserve">
+    <value>Open the archive viewer window.</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="General_LanguageAutomatic" xml:space="preserve">
+    <value>Automatic [{0}]</value>
+  </data>
+  <data name="General_LanguageHelp" xml:space="preserve">
+    <value>Follows Dalamud's language when Mogmail has it, otherwise English.</value>
+  </data>
+  <data name="General_GlyphNote" xml:space="preserve">
+    <value>Dalamud's font is missing these characters. Set Dalamud's language to {0} in /xlsettings, then Save.</value>
+  </data>
+  <data name="General_Reset" xml:space="preserve">
+    <value>Reset to defaults</value>
+  </data>
+  <data name="General_ResetHelp" xml:space="preserve">
+    <value>Reset every Mogmail setting to its install default.</value>
+  </data>
+  <data name="General_ResetQuestion" xml:space="preserve">
+    <value>Reset all Mogmail settings to defaults?</value>
+  </data>
+  <data name="General_ResetYes" xml:space="preserve">
+    <value>Yes, reset</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Pop_AutoPop" xml:space="preserve">
+    <value>Auto Pop</value>
+  </data>
+  <data name="Pop_AutoPopAfterTake" xml:space="preserve">
+    <value>Enable Auto Pop items after use of Take.</value>
+  </data>
+  <data name="Pop_Categories" xml:space="preserve">
+    <value>Pop Categories [{0} of {1} enabled]</value>
+  </data>
+  <data name="Pop_EnableAll" xml:space="preserve">
+    <value>Enable all</value>
+  </data>
+  <data name="Pop_DisableAll" xml:space="preserve">
+    <value>Disable all</value>
+  </data>
+  <data name="Pop_Sensitive" xml:space="preserve">
+    <value>Sensitive items</value>
+  </data>
+  <data name="Pop_SensitiveNote" xml:space="preserve">
+    <value>Opt-in. One per Pop run.</value>
+  </data>
+  <data name="Pop_AllowFantasia" xml:space="preserve">
+    <value>Allow: Phial of Fantasia</value>
+  </data>
+  <data name="Pop_AllowMsq" xml:space="preserve">
+    <value>Allow: Main Scenario Progression</value>
+  </data>
+  <data name="Pop_AllowHerosJourney" xml:space="preserve">
+    <value>Allow: One Hero's Journey</value>
+  </data>
+  <data name="Pop_AllowRetainersJourney" xml:space="preserve">
+    <value>Allow: One Retainer's Journey</value>
+  </data>
+  <data name="Category_Minion" xml:space="preserve">
+    <value>Minions</value>
+  </data>
+  <data name="Category_Barding" xml:space="preserve">
+    <value>Bardings</value>
+  </data>
+  <data name="Category_Mount" xml:space="preserve">
+    <value>Mounts</value>
+  </data>
+  <data name="Category_SecretRecipeBook" xml:space="preserve">
+    <value>Master Recipe Books</value>
+  </data>
+  <data name="Category_UnlockLink" xml:space="preserve">
+    <value>Unlock Items</value>
+  </data>
+  <data name="Category_UnlockLinkHelp" xml:space="preserve">
+    <value>Emotes, hairstyles, and riding maps.</value>
+  </data>
+  <data name="Category_TripleTriadCard" xml:space="preserve">
+    <value>Triple Triad Cards</value>
+  </data>
+  <data name="Category_FolkloreTome" xml:space="preserve">
+    <value>Folklore Tomes</value>
+  </data>
+  <data name="Category_FieldNotes" xml:space="preserve">
+    <value>Bozjan Field Notes</value>
+  </data>
+  <data name="Category_Ornament" xml:space="preserve">
+    <value>Fashion Accessories</value>
+  </data>
+  <data name="Category_OrchestrionRoll" xml:space="preserve">
+    <value>Orchestrion Rolls</value>
+  </data>
+  <data name="Category_FramersKit" xml:space="preserve">
+    <value>Framer's Kits</value>
+  </data>
+  <data name="Category_Glasses" xml:space="preserve">
+    <value>Glasses</value>
+  </data>
+  <data name="Category_CompanySealVouchers" xml:space="preserve">
+    <value>Company Seal Vouchers</value>
+  </data>
+  <data name="Category_OccultRecords" xml:space="preserve">
+    <value>Occult Records</value>
+  </data>
+  <data name="Category_SoulShards" xml:space="preserve">
+    <value>Phantom Soul Shards</value>
+  </data>
+  <data name="Category_Gifts" xml:space="preserve">
+    <value>Gifts</value>
+  </data>
+  <data name="Category_GiftsHelp" xml:space="preserve">
+    <value>Wrapped Gift.</value>
+  </data>
+  <data name="Toolbar_Take" xml:space="preserve">
+    <value>Take</value>
+  </data>
+  <data name="Toolbar_TakeHelp" xml:space="preserve">
+    <value>Left-click: Claim attachments.
+Right-click: Claim then delete.</value>
+  </data>
+  <data name="Toolbar_ReadAll" xml:space="preserve">
+    <value>Read All</value>
+  </data>
+  <data name="Toolbar_ReadAllHelp" xml:space="preserve">
+    <value>Left-click: Mark all as read.
+Right-click: Mark all as read then delete.</value>
+  </data>
+  <data name="Toolbar_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Toolbar_DeleteHelp" xml:space="preserve">
+    <value>Delete letters in the scope you pick. With Confirm before delete off, it uses your last pick.</value>
+  </data>
+  <data name="Toolbar_Pop" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="Toolbar_PopHelp" xml:space="preserve">
+    <value>Pop items now. Also: /mogmail pop</value>
+  </data>
+  <data name="Toolbar_AutoPopOn" xml:space="preserve">
+    <value>Auto Pop: On</value>
+  </data>
+  <data name="Toolbar_AutoPopOff" xml:space="preserve">
+    <value>Auto Pop: Off</value>
+  </data>
+  <data name="Toolbar_AutoPopHelp" xml:space="preserve">
+    <value>Automatically pop items after Take.</value>
+  </data>
+  <data name="Toolbar_Side" xml:space="preserve">
+    <value>Side</value>
+  </data>
+  <data name="Toolbar_SideHelp" xml:space="preserve">
+    <value>Toggle toolbar side.</value>
+  </data>
+  <data name="Toolbar_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Toolbar_SettingsHelp" xml:space="preserve">
+    <value>Open settings.</value>
+  </data>
+  <data name="Run_TakeAttachments" xml:space="preserve">
+    <value>Take Attachment(s)</value>
+  </data>
+  <data name="Run_TakeAndDelete" xml:space="preserve">
+    <value>Take + Delete</value>
+  </data>
+  <data name="Run_ReadAll" xml:space="preserve">
+    <value>Read All</value>
+  </data>
+  <data name="Run_ReadAllAndDelete" xml:space="preserve">
+    <value>Read All + Delete</value>
+  </data>
+  <data name="Run_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Run_DeleteEmpty" xml:space="preserve">
+    <value>Delete (Empty)</value>
+  </data>
+  <data name="Run_DeleteReadEmpty" xml:space="preserve">
+    <value>Delete (Read &amp; Empty)</value>
+  </data>
+  <data name="Run_DeleteSystem" xml:space="preserve">
+    <value>Delete (System)</value>
+  </data>
+  <data name="Run_DeleteAll" xml:space="preserve">
+    <value>Delete (All)</value>
+  </data>
+  <data name="Run_ThenDeleteTaken" xml:space="preserve">
+    <value>{0} -&gt; Delete (Taken)</value>
+  </data>
+  <data name="Run_ThenDeleteReadEmpty" xml:space="preserve">
+    <value>{0} -&gt; Delete (Read &amp; Empty)</value>
+  </data>
+  <data name="Confirm_DeleteTitle" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Confirm_ChooseScope" xml:space="preserve">
+    <value>Choose scope:</value>
+  </data>
+  <data name="Confirm_ScopeEmpty" xml:space="preserve">
+    <value>Empty (no attachments)</value>
+  </data>
+  <data name="Confirm_ScopeReadEmpty" xml:space="preserve">
+    <value>Read and Empty</value>
+  </data>
+  <data name="Confirm_ScopeSystem" xml:space="preserve">
+    <value>System (purchases, rewards)</value>
+  </data>
+  <data name="Confirm_ScopeAll" xml:space="preserve">
+    <value>All letters</value>
+  </data>
+  <data name="Confirm_WillDelete" xml:space="preserve">
+    <value>{0} letters will be deleted.</value>
+  </data>
+  <data name="Confirm_Senders" xml:space="preserve">
+    <value>Senders:</value>
+  </data>
+  <data name="Confirm_MoreSenders" xml:space="preserve">
+    <value>and {0} more.</value>
+  </data>
+  <data name="Confirm_SkippedAttachments" xml:space="preserve">
+    <value>{0} letters have unclaimed attachments and will be skipped. Use Take Attachment(s) first.</value>
+  </data>
+  <data name="Confirm_GmProtected" xml:space="preserve">
+    <value>{0} GM letters are protected and will be kept.</value>
+  </data>
+  <data name="Confirm_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_DontAskAgain" xml:space="preserve">
+    <value>Don't ask again</value>
+  </data>
+  <data name="Common_DontAskAgainHelp" xml:space="preserve">
+    <value>Re-enable in Settings &gt; Confirm before delete.</value>
+  </data>
+  <data name="TakeDelete_Title" xml:space="preserve">
+    <value>Take + Delete</value>
+  </data>
+  <data name="TakeDelete_Question" xml:space="preserve">
+    <value>Claim attachments from {0} letter(s) and then delete them?</value>
+  </data>
+  <data name="TakeDelete_Confirm" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="SensitivePop_Title" xml:space="preserve">
+    <value>Sensitive Pop</value>
+  </data>
+  <data name="SensitivePop_Detected" xml:space="preserve">
+    <value>{0} sensitive item(s) detected in inventory:</value>
+  </data>
+  <data name="SensitivePop_Warning" xml:space="preserve">
+    <value>Pop will use at most 1 of these per session. These changes are irreversible. Continue?</value>
+  </data>
+  <data name="SensitivePop_NoHint" xml:space="preserve">
+    <value>Pick No to run the pop without using any sensitive item.</value>
+  </data>
+  <data name="SensitivePop_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="SensitivePop_Yes" xml:space="preserve">
+    <value>Yes, allow up to 1</value>
+  </data>
+  <data name="Overlay_PopArmed" xml:space="preserve">
+    <value>Pop armed</value>
+  </data>
+  <data name="Overlay_Pop" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="Overlay_PopProgress" xml:space="preserve">
+    <value>Pop {0}/{1}</value>
+  </data>
+  <data name="Overlay_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Chat_RunDone" xml:space="preserve">
+    <value>{0}: {1} done, {2} skipped.</value>
+  </data>
+  <data name="Chat_ClaimAborted" xml:space="preserve">
+    <value>aborted ({0}). {1} done, {2} skipped.</value>
+  </data>
+  <data name="Chat_ReadAllDone" xml:space="preserve">
+    <value>{0}: {1} read, {2} skipped.</value>
+  </data>
+  <data name="Chat_ReadAllAborted" xml:space="preserve">
+    <value>{0} aborted ({1}). {2} done, {3} skipped.</value>
+  </data>
+  <data name="Chat_NoReadEmpty" xml:space="preserve">
+    <value>{0}: no read &amp; empty letters.</value>
+  </data>
+  <data name="Chat_ReadAllUnavailable" xml:space="preserve">
+    <value>Read All: RequestLetterDetail unavailable, mark-read disabled.</value>
+  </data>
+  <data name="Chat_ReadAllNothing" xml:space="preserve">
+    <value>Read All: nothing to mark.</value>
+  </data>
+  <data name="Chat_ArchiveDisabled" xml:space="preserve">
+    <value>archive is disabled. Enable it in Settings &gt; General &gt; Archive.</value>
+  </data>
+  <data name="Chat_UnknownSubcommand" xml:space="preserve">
+    <value>unknown subcommand "{0}". Try: pop, stop, archive.</value>
+  </data>
+  <data name="Chat_PopRunning" xml:space="preserve">
+    <value>pop already running.</value>
+  </data>
+  <data name="Chat_PopNeedsLogin" xml:space="preserve">
+    <value>pop requires login.</value>
+  </data>
+  <data name="Chat_PopNoItems" xml:space="preserve">
+    <value>pop: no registrable items found in inventory.</value>
+  </data>
+  <data name="Chat_PopAllUnlocked" xml:space="preserve">
+    <value>pop: all {0} registrable items are already unlocked.</value>
+  </data>
+  <data name="Chat_PopAllDisabled" xml:space="preserve">
+    <value>pop: all {0} registrable items are in disabled categories.</value>
+  </data>
+  <data name="Chat_PopSkippedBoth" xml:space="preserve">
+    <value>pop: {0} already unlocked, {1} in disabled categories.</value>
+  </data>
+  <data name="Chat_PopStarted" xml:space="preserve">
+    <value>pop started. {0} items.</value>
+  </data>
+  <data name="Chat_PopAborted" xml:space="preserve">
+    <value>pop aborted ({0}). {1} done, {2} skipped.</value>
+  </data>
+  <data name="Chat_PopDone" xml:space="preserve">
+    <value>pop: {0} done, {1} skipped.</value>
+  </data>
+  <data name="Chat_NoAttachments" xml:space="preserve">
+    <value>no letters with attachments to claim.</value>
+  </data>
+  <data name="Chat_NoMatchingLetters" xml:space="preserve">
+    <value>{0}: no matching letters.</value>
+  </data>
+  <data name="Chat_GiftEcho" xml:space="preserve">
+    <value>Gift from {0}: {1}</value>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="Chat_ItemCount" xml:space="preserve">
+    <value>{0} x{1}</value>
+  </data>
+  <data name="Chat_Gil" xml:space="preserve">
+    <value>{0:N0} gil</value>
+  </data>
+  <data name="Command_Help" xml:space="preserve">
+    <value>Open settings. Subcommands: pop (use inventory items), stop (abort runs), archive (open archive viewer).</value>
+  </data>
+  <data name="Reason_LoggedOut" xml:space="preserve">
+    <value>logged out</value>
+  </data>
+  <data name="Reason_MailboxProxyUnavailable" xml:space="preserve">
+    <value>mailbox proxy unavailable</value>
+  </data>
+  <data name="Reason_MailboxClosed" xml:space="preserve">
+    <value>mailbox closed</value>
+  </data>
+  <data name="Reason_Zoning" xml:space="preserve">
+    <value>zoning</value>
+  </data>
+  <data name="Reason_Cutscene" xml:space="preserve">
+    <value>cutscene</value>
+  </data>
+  <data name="Reason_SessionTimeout" xml:space="preserve">
+    <value>session timeout</value>
+  </data>
+  <data name="Reason_InCombat" xml:space="preserve">
+    <value>in combat</value>
+  </data>
+  <data name="Reason_Unconscious" xml:space="preserve">
+    <value>unconscious</value>
+  </data>
+  <data name="Reason_Trading" xml:space="preserve">
+    <value>trading</value>
+  </data>
+  <data name="Reason_Mounted" xml:space="preserve">
+    <value>mounted</value>
+  </data>
+  <data name="Reason_Mounting" xml:space="preserve">
+    <value>mounting</value>
+  </data>
+  <data name="Reason_NoLocalPlayer" xml:space="preserve">
+    <value>no local player</value>
+  </data>
+  <data name="Reason_Dead" xml:space="preserve">
+    <value>dead</value>
+  </data>
+  <data name="Reason_UserCommand" xml:space="preserve">
+    <value>user command</value>
+  </data>
+  <data name="Reason_UserCancelled" xml:space="preserve">
+    <value>user cancelled</value>
+  </data>
+  <data name="Reason_TickException" xml:space="preserve">
+    <value>tick exception</value>
+  </data>
+  <data name="Reason_ActionManagerUnavailable" xml:space="preserve">
+    <value>action manager unavailable</value>
+  </data>
+  <data name="Reason_BagsFull" xml:space="preserve">
+    <value>bags full</value>
+  </data>
+  <data name="Reason_ConsecutiveSkips" xml:space="preserve">
+    <value>{0} consecutive skips</value>
+  </data>
+  <data name="Archive_Title" xml:space="preserve">
+    <value>Mogmail Archive</value>
+  </data>
+  <data name="Archive_Footer" xml:space="preserve">
+    <value>Stored letters: {0:N0}</value>
+  </data>
+  <data name="Archive_FooterSelected" xml:space="preserve">
+    <value>Stored letters: {0:N0}  |  Selected: {1:N0}</value>
+  </data>
+  <data name="Archive_ExportAll" xml:space="preserve">
+    <value>Export All</value>
+  </data>
+  <data name="Archive_ExportAllHelp" xml:space="preserve">
+    <value>Save the currently filtered view to a .md file.</value>
+  </data>
+  <data name="Archive_ResetAll" xml:space="preserve">
+    <value>Reset All</value>
+  </data>
+  <data name="Archive_ResetAllHelp" xml:space="preserve">
+    <value>Erase every stored letter for this character.</value>
+  </data>
+  <data name="Archive_ResetQuestion" xml:space="preserve">
+    <value>Reset all for this character?</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Archive_SearchHint" xml:space="preserve">
+    <value>Search sender, date, items, body</value>
+  </data>
+  <data name="Archive_CategoryAll" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Archive_CategoryFriends" xml:space="preserve">
+    <value>Friends</value>
+  </data>
+  <data name="Archive_CategoryGM" xml:space="preserve">
+    <value>GM</value>
+  </data>
+  <data name="Archive_CategoryPurchases" xml:space="preserve">
+    <value>Purchases &amp; Rewards</value>
+  </data>
+  <data name="Archive_CategoryOther" xml:space="preserve">
+    <value>Other ({0})</value>
+  </data>
+  <data name="Archive_NoMatches" xml:space="preserve">
+    <value>No entries match the filter.</value>
+  </data>
+  <data name="Archive_PickLetter" xml:space="preserve">
+    <value>Pick a letter from the list to view details.</value>
+  </data>
+  <data name="Archive_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Archive_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Archive_Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Archive_Gil" xml:space="preserve">
+    <value>Gil</value>
+  </data>
+  <data name="Archive_Attachments" xml:space="preserve">
+    <value>Attachments</value>
+  </data>
+  <data name="Archive_Body" xml:space="preserve">
+    <value>Body</value>
+  </data>
+  <data name="Archive_ItemCount" xml:space="preserve">
+    <value>{0} x{1}</value>
+  </data>
+  <data name="Archive_BodyEmpty" xml:space="preserve">
+    <value>(empty)</value>
+  </data>
+  <data name="Archive_BodyUnread" xml:space="preserve">
+    <value>(unread - open letter in game to capture body)</value>
+  </data>
+  <data name="Archive_Selected" xml:space="preserve">
+    <value>{0:N0} letters selected</value>
+  </data>
+  <data name="Archive_Hidden" xml:space="preserve">
+    <value>{0:N0} hidden by current filter</value>
+  </data>
+  <data name="Archive_TotalGil" xml:space="preserve">
+    <value>Total gil</value>
+  </data>
+  <data name="Archive_TotalAttachments" xml:space="preserve">
+    <value>Total attachments</value>
+  </data>
+  <data name="Archive_Senders" xml:space="preserve">
+    <value>Senders</value>
+  </data>
+  <data name="Archive_Range" xml:space="preserve">
+    <value>Range</value>
+  </data>
+  <data name="Archive_RangeValue" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+  <data name="Archive_ExportSelected" xml:space="preserve">
+    <value>Export Selected</value>
+  </data>
+  <data name="Archive_ExportSelectedHelp" xml:space="preserve">
+    <value>Save selected letters to a .md file.</value>
+  </data>
+  <data name="Archive_ClearSelection" xml:space="preserve">
+    <value>Clear Selection</value>
+  </data>
+  <data name="Archive_DeleteSelected" xml:space="preserve">
+    <value>Delete Selected</value>
+  </data>
+  <data name="Archive_DeleteSelectedHelp" xml:space="preserve">
+    <value>Remove all selected entries from the local archive.</value>
+  </data>
+  <data name="Archive_DeleteSelectedQuestion" xml:space="preserve">
+    <value>Delete {0:N0} selected entries?</value>
+  </data>
+  <data name="Archive_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Archive_ExportHelp" xml:space="preserve">
+    <value>Save this single letter to a .md file.</value>
+  </data>
+  <data name="Archive_DeleteEntry" xml:space="preserve">
+    <value>Delete from archive</value>
+  </data>
+  <data name="Archive_DeleteEntryHelp" xml:space="preserve">
+    <value>Remove this entry from the local archive file.</value>
+  </data>
+  <data name="Archive_DeleteEntryQuestion" xml:space="preserve">
+    <value>Delete this entry?</value>
+  </data>
+  <data name="Chat_ExportNothing" xml:space="preserve">
+    <value>no entries to export.</value>
+  </data>
+  <data name="Chat_Exported" xml:space="preserve">
+    <value>exported {0} entries to {1}</value>
+  </data>
+  <data name="Chat_ExportedOne" xml:space="preserve">
+    <value>exported 1 entry to {0}</value>
+  </data>
+  <data name="Chat_ExportFailed" xml:space="preserve">
+    <value>export failed: {0}</value>
+  </data>
+  <data name="Chat_ExportNotFound" xml:space="preserve">
+    <value>export failed: entry not found.</value>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Mogmail Archive Export</value>
+  </data>
+  <data name="Export_Field" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="Export_FieldHeader" xml:space="preserve">
+    <value>{0}:</value>
+  </data>
+  <data name="Export_Character" xml:space="preserve">
+    <value>Character</value>
+  </data>
+  <data name="Export_Exported" xml:space="preserve">
+    <value>Exported</value>
+  </data>
+  <data name="Export_Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Export_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Export_FilterNone" xml:space="preserve">
+    <value>(none)</value>
+  </data>
+  <data name="Export_FilterSingle" xml:space="preserve">
+    <value>single entry</value>
+  </data>
+  <data name="Export_FilterSelection" xml:space="preserve">
+    <value>selection ({0})</value>
+  </data>
+  <data name="Export_FilterCategory" xml:space="preserve">
+    <value>category={0}</value>
+  </data>
+  <data name="Export_FilterSearch" xml:space="preserve">
+    <value>search="{0}"</value>
+  </data>
+  <data name="Export_UnknownSender" xml:space="preserve">
+    <value>(unknown sender)</value>
+  </data>
+  <data name="Export_UnknownCharacter" xml:space="preserve">
+    <value>(unknown)</value>
+  </data>
+  <data name="Export_ItemCount" xml:space="preserve">
+    <value>{0} x {1}</value>
+  </data>
+  <data name="Export_BodyUnread" xml:space="preserve">
+    <value>(unread - body not captured)</value>
+  </data>
+  <data name="Item_WithSuffix" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="Item_HQ" xml:space="preserve">
+    <value>(HQ)</value>
+  </data>
+  <data name="Item_Collectable" xml:space="preserve">
+    <value>(Collectable)</value>
+  </data>
+  <data name="Item_Fallback" xml:space="preserve">
+    <value>Item#{0}</value>
+  </data>
+  <data name="Info_TabChangelog" xml:space="preserve">
+    <value>Changelog</value>
+  </data>
+  <data name="Info_TabLogs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Info_TabCredits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="Info_Page" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Info_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Info_To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Info_Subject" xml:space="preserve">
+    <value>Subject</value>
+  </data>
+  <data name="Common_Number" xml:space="preserve">
+    <value>{0:N0}</value>
+  </data>
+</root>

@@ -5,6 +5,7 @@ using Dalamud.Plugin.Services;
 using Mogmail.Models;
 using Mogmail.Services;
 using Mogmail.Diagnostics;
+using Mogmail.Localization;
 
 namespace Mogmail.Managers;
 
@@ -22,7 +23,7 @@ public sealed class ReadAllManager : IDisposable
     public int Processed { get; private set; }
     public int Skipped { get; private set; }
     public int Total { get; private set; }
-    public string CurrentLabel { get; private set; } = "";
+    public RunLabel Label { get; private set; } = RunLabel.Empty;
 
     private readonly Queue<int> _readQueue = new();
     private Phase _phase = Phase.ReadyForDetail;
@@ -47,14 +48,16 @@ public sealed class ReadAllManager : IDisposable
 
     public bool IsIdle => State == RunState.Idle;
 
-    public void Start(string label, bool deleteAfter)
+    public void Start(string label, bool deleteAfter) => Start(new RunLabel(label, Fixed: true), deleteAfter);
+
+    public void Start(RunLabel label, bool deleteAfter)
     {
         if (State != RunState.Idle) return;
         if (!Plugin.Instance.ClaimQueue.IsIdle) return;
         if (!Plugin.Instance.PopQueue.IsIdle) return;
         if (!Plugin.Instance.Mailbox.CanRequestLetterDetail)
         {
-            Common.Chat.Warn("Read All: RequestLetterDetail unavailable, mark-read disabled.");
+            Common.Chat.Warn(Loc.GameText(nameof(Strings.Chat_ReadAllUnavailable)));
             return;
         }
 
@@ -79,22 +82,24 @@ public sealed class ReadAllManager : IDisposable
         _lastInvokeMs = 0;
         _runStartMs = Environment.TickCount64;
         _deleteAfter = deleteAfter;
-        CurrentLabel = label;
+        Label = label;
         State = RunState.Running;
 
-        Log.Info($"[Mogmail] {label} started. {Total} unread letters.");
+        Log.Info($"[Mogmail] {label.Invariant()} started. {Total} unread letters.");
         if (Total == 0 && !deleteAfter)
         {
-            Common.Chat.Result("Read All: nothing to mark.");
+            Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_ReadAllNothing)));
             FinishRun();
         }
     }
 
-    public void Abort(string reason)
+    public void Abort(string reason) => Abort(new RunLabel(reason, Fixed: true));
+
+    public void Abort(RunLabel reason)
     {
         if (State == RunState.Idle) return;
-        Log.Info($"[Mogmail] {CurrentLabel} aborted: {reason}. processed={Processed} skipped={Skipped}");
-        Common.Chat.Warn($"{CurrentLabel} aborted ({reason}). {Processed} done, {Skipped} skipped.");
+        Log.Info($"[Mogmail] {Label.Invariant()} aborted: {reason.Invariant()}. processed={Processed} skipped={Skipped}");
+        Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_ReadAllAborted), Label.GameText(), reason.GameText(), Processed, Skipped));
         FinishRun();
     }
 
@@ -115,7 +120,7 @@ public sealed class ReadAllManager : IDisposable
         catch (Exception ex)
         {
             try { Log.Error($"[Mogmail] ReadAll tick exception: {ex}"); } catch { }
-            try { Abort("tick exception"); } catch { State = RunState.Idle; }
+            try { Abort(new RunLabel(nameof(Strings.Reason_TickException))); } catch { State = RunState.Idle; }
         }
     }
 
@@ -125,7 +130,7 @@ public sealed class ReadAllManager : IDisposable
 
         if (!GatesValid(out var reason))
         {
-            Abort(reason);
+            Abort(new RunLabel(reason));
             return;
         }
 
@@ -212,30 +217,30 @@ public sealed class ReadAllManager : IDisposable
     private bool GatesValid(out string reason)
     {
         reason = "";
-        if (!Plugin.ClientState.IsLoggedIn) { reason = "logged out"; return false; }
-        if (!Plugin.Instance.Mailbox.IsAvailable) { reason = "mailbox proxy unavailable"; return false; }
-        if (!Plugin.Instance.Mailbox.IsMailboxOpen) { reason = "mailbox closed"; return false; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = "zoning"; return false; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = "zoning"; return false; }
-        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = "cutscene"; return false; }
-        if (Environment.TickCount64 - _runStartMs > SessionTimeoutMs) { reason = "session timeout"; return false; }
+        if (!Plugin.ClientState.IsLoggedIn) { reason = nameof(Strings.Reason_LoggedOut); return false; }
+        if (!Plugin.Instance.Mailbox.IsAvailable) { reason = nameof(Strings.Reason_MailboxProxyUnavailable); return false; }
+        if (!Plugin.Instance.Mailbox.IsMailboxOpen) { reason = nameof(Strings.Reason_MailboxClosed); return false; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = nameof(Strings.Reason_Zoning); return false; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = nameof(Strings.Reason_Zoning); return false; }
+        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = nameof(Strings.Reason_Cutscene); return false; }
+        if (Environment.TickCount64 - _runStartMs > SessionTimeoutMs) { reason = nameof(Strings.Reason_SessionTimeout); return false; }
         return true;
     }
 
     private void Complete()
     {
-        Log.Info($"[Mogmail] {CurrentLabel} done. processed={Processed} skipped={Skipped}");
+        Log.Info($"[Mogmail] {Label.Invariant()} done. processed={Processed} skipped={Skipped}");
         if (Total > 0)
-            Common.Chat.Result($"{CurrentLabel}: {Processed} read, {Skipped} skipped.");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_ReadAllDone), Label.GameText(), Processed, Skipped));
 
         var chainDelete = _deleteAfter;
-        var chainLabel = $"{CurrentLabel} -> Delete (Read & Empty)";
+        var chainLabel = new RunLabel(nameof(Strings.Run_ThenDeleteReadEmpty), Label);
         FinishRun();
 
         if (chainDelete) FireDeleteChain(chainLabel);
     }
 
-    private static void FireDeleteChain(string label)
+    private static void FireDeleteChain(RunLabel label)
     {
         var includeGM = Plugin.Config.IncludeGMInSweeps;
         var mailbox = Plugin.Instance.Mailbox;
@@ -249,7 +254,7 @@ public sealed class ReadAllManager : IDisposable
         for (var i = 0; i < count; i++) if (Predicate(i)) targets++;
         if (targets == 0)
         {
-            Common.Chat.Result($"{label}: no read & empty letters.");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_NoReadEmpty), label.GameText()));
             return;
         }
 

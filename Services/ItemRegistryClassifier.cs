@@ -1,5 +1,6 @@
 using Dalamud.Utility;
 using Lumina.Excel.Sheets;
+using Mogmail.Localization;
 
 namespace Mogmail.Services;
 
@@ -34,7 +35,7 @@ public static class ItemRegistryClassifier
     public static bool TryGetSensitiveCategory(uint baseItemId, out SensitiveCategory category) =>
         SensitiveItemRegistry.TryGetCategory(baseItemId, out category);
 
-    public static string SensitiveItemName(uint baseItemId) => SensitiveItemRegistry.GetName(baseItemId);
+    public static string SensitiveItemName(uint baseItemId) => ItemNameResolver.Resolve(baseItemId);
 
     public static bool IsBlacklistedFromPop(uint baseItemId) => PopBlacklistRegistry.Contains(baseItemId);
 
@@ -61,29 +62,29 @@ public static class ItemRegistryClassifier
 
     public static string CategoryLabel(PopCategory category) => category switch
     {
-        PopCategory.Minion => "Minions",
-        PopCategory.Barding => "Bardings",
-        PopCategory.Mount => "Mounts",
-        PopCategory.SecretRecipeBook => "Master Recipe Books",
-        PopCategory.UnlockLink => "Unlock Items",
-        PopCategory.TripleTriadCard => "Triple Triad Cards",
-        PopCategory.FolkloreTome => "Folklore Tomes",
-        PopCategory.FieldNotes => "Bozjan Field Notes",
-        PopCategory.Ornament => "Fashion Accessories",
-        PopCategory.OrchestrionRoll => "Orchestrion Rolls",
-        PopCategory.FramersKit => "Framer's Kits",
-        PopCategory.Glasses => "Glasses",
-        PopCategory.CompanySealVouchers => "Company Seal Vouchers",
-        PopCategory.OccultRecords => "Occult Records",
-        PopCategory.SoulShards => "Phantom Soul Shards",
-        PopCategory.Gifts => "Gifts",
+        PopCategory.Minion => Strings.Category_Minion,
+        PopCategory.Barding => Strings.Category_Barding,
+        PopCategory.Mount => Strings.Category_Mount,
+        PopCategory.SecretRecipeBook => Strings.Category_SecretRecipeBook,
+        PopCategory.UnlockLink => Strings.Category_UnlockLink,
+        PopCategory.TripleTriadCard => Strings.Category_TripleTriadCard,
+        PopCategory.FolkloreTome => Strings.Category_FolkloreTome,
+        PopCategory.FieldNotes => Strings.Category_FieldNotes,
+        PopCategory.Ornament => Strings.Category_Ornament,
+        PopCategory.OrchestrionRoll => Strings.Category_OrchestrionRoll,
+        PopCategory.FramersKit => Strings.Category_FramersKit,
+        PopCategory.Glasses => Strings.Category_Glasses,
+        PopCategory.CompanySealVouchers => Strings.Category_CompanySealVouchers,
+        PopCategory.OccultRecords => Strings.Category_OccultRecords,
+        PopCategory.SoulShards => Strings.Category_SoulShards,
+        PopCategory.Gifts => Strings.Category_Gifts,
         _ => category.ToString(),
     };
 
     public static string CategoryTooltip(PopCategory category) => category switch
     {
-        PopCategory.UnlockLink => "Emotes, hairstyles, and riding maps.",
-        PopCategory.Gifts => "Wrapped Gift.",
+        PopCategory.UnlockLink => Strings.Category_UnlockLinkHelp,
+        PopCategory.Gifts => Strings.Category_GiftsHelp,
         _ => string.Empty,
     };
 

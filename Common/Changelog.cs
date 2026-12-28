@@ -2,12 +2,20 @@ namespace Mogmail.Common;
 
 public static class Changelog
 {
-    public const int Revision = 0;
+    public const int Revision = 1;
 
     public readonly record struct Version(string Label, string Date, string[] Lines);
 
     public static readonly Version[] Versions =
     {
+        new("1.4.0.0", "2026-12-28",
+        [
+            "Support for Simplified Chinese. Set it in Settings > General > Language.",
+            "Long tooltips now wrap.",
+            "The Archive window resets its size and place once.",
+            "Looking for help! I need the first line of a store gift letter in Chinese, Korean, German, or French, for gift echo.",
+            "Found a translation error? Report it with the bug icon in the settings title bar, or message me on Discord.",
+        ]),
         new("1.3.1.0", "2026-12-24",
         [
             "Credits page changes.",

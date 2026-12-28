@@ -5,12 +5,16 @@ using Dalamud.Interface.Colors;
 using Dalamud.Interface.Windowing;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using Mogmail.Constants;
+using Mogmail.Localization;
+using Mogmail.Models;
 
 namespace Mogmail.UI;
 
 public sealed class ProcessingOverlay : Window
 {
     private const float VerticalGap = 4f;
+
+    private readonly Loc.Cached<string> _chainText = new();
 
     public ProcessingOverlay() : base("##MogmailProcessing",
         ImGuiWindowFlags.NoDecoration
@@ -56,7 +60,7 @@ public sealed class ProcessingOverlay : Window
 
         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGuiColors.DalamudRed);
         ImGui.PushStyleColor(ImGuiCol.ButtonActive, ImGuiColors.DalamudRed);
-        if (ImGui.Button("Stop")) cancel();
+        if (ImGui.Button(Strings.Overlay_Stop)) cancel();
         ImGui.PopStyleColor(2);
 
         ImGui.PopStyleVar(2);
@@ -68,21 +72,24 @@ public sealed class ProcessingOverlay : Window
         || !Plugin.Instance.PopQueue.IsIdle
         || Plugin.Instance.PopQueue.IsArmed;
 
-    private static (string Label, int Processed, int Total, Action Cancel) GetActiveSnapshot()
+    private (string Label, int Processed, int Total, Action Cancel) GetActiveSnapshot()
     {
         var claim = Plugin.Instance.ClaimQueue;
         if (!claim.IsIdle)
-            return (claim.CurrentLabel, claim.Processed, claim.Total, () => claim.Abort("user cancelled"));
+            return (LabelText(claim.Label), claim.Processed, claim.Total, () => claim.Abort(new RunLabel(nameof(Strings.Reason_UserCancelled))));
 
         var read = Plugin.Instance.ReadAll;
         if (!read.IsIdle)
-            return (read.CurrentLabel, read.Processed, read.Total, () => read.Abort("user cancelled"));
+            return (LabelText(read.Label), read.Processed, read.Total, () => read.Abort(new RunLabel(nameof(Strings.Reason_UserCancelled))));
 
         var pop = Plugin.Instance.PopQueue;
         if (pop.IsArmed && pop.IsIdle)
-            return ("Pop armed", 0, 0, () => pop.Disarm("user cancelled"));
-        return ("Pop", pop.Processed, pop.Total, () => pop.Abort("user cancelled"));
+            return (Strings.Overlay_PopArmed, 0, 0, () => pop.Disarm("user cancelled"));
+        return (Strings.Overlay_Pop, pop.Processed, pop.Total, () => pop.Abort(new RunLabel(nameof(Strings.Reason_UserCancelled))));
     }
+
+    private string LabelText(RunLabel label)
+        => label.Arg == null ? label.Text() : _chainText.Get(label.Key, label.Arg.Text());
 
     private static unsafe AtkUnitBase* GetLetterListAddon()
     {

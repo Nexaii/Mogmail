@@ -10,6 +10,8 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using Lumina.Excel.Sheets;
 using Mogmail.Constants;
 using Mogmail.Diagnostics;
+using Mogmail.Localization;
+using Mogmail.Models;
 
 namespace Mogmail.Services;
 
@@ -143,27 +145,26 @@ public sealed unsafe class AttachmentPopManager : IDisposable
     {
         if (State != RunState.Idle)
         {
-            Common.Chat.Warn("pop already running.");
+            Common.Chat.Warn(Loc.GameText(nameof(Strings.Chat_PopRunning)));
             return;
         }
 
         if (!Plugin.ClientState.IsLoggedIn)
         {
-            Common.Chat.Warn("pop requires login.");
+            Common.Chat.Warn(Loc.GameText(nameof(Strings.Chat_PopNeedsLogin)));
             return;
         }
 
         var items = ScanInventoryForRegistrableItems(allowSensitive, out var skippedUnlocked, out var skippedDisabled);
         if (items.Count == 0)
         {
-            var detail = (skippedUnlocked, skippedDisabled) switch
+            Common.Chat.Result((skippedUnlocked, skippedDisabled) switch
             {
-                (0, 0) => "no registrable items found in inventory.",
-                (_, 0) => $"all {skippedUnlocked} registrable items are already unlocked.",
-                (0, _) => $"all {skippedDisabled} registrable items are in disabled categories.",
-                _ => $"{skippedUnlocked} already unlocked, {skippedDisabled} in disabled categories.",
-            };
-            Common.Chat.Result($"pop: {detail}");
+                (0, 0) => Loc.GameText(nameof(Strings.Chat_PopNoItems)),
+                (_, 0) => Loc.GameFormat(nameof(Strings.Chat_PopAllUnlocked), skippedUnlocked),
+                (0, _) => Loc.GameFormat(nameof(Strings.Chat_PopAllDisabled), skippedDisabled),
+                _ => Loc.GameFormat(nameof(Strings.Chat_PopSkippedBoth), skippedUnlocked, skippedDisabled),
+            });
             return;
         }
         if (skippedUnlocked > 0 || skippedDisabled > 0)
@@ -183,14 +184,16 @@ public sealed unsafe class AttachmentPopManager : IDisposable
         State = RunState.Running;
 
         Log.Info($"[Mogmail] pop started. {Total} items.");
-        Common.Chat.Result($"pop started. {Total} items.");
+        Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_PopStarted), Total));
     }
 
-    public void Abort(string reason)
+    public void Abort(string reason) => Abort(new RunLabel(reason, Fixed: true));
+
+    public void Abort(RunLabel reason)
     {
         if (State == RunState.Idle) return;
-        Log.Info($"[Mogmail] pop aborted: {reason}. processed={Processed} skipped={Skipped}");
-        Common.Chat.Warn($"pop aborted ({reason}). {Processed} done, {Skipped} skipped.");
+        Log.Info($"[Mogmail] pop aborted: {reason.Invariant()}. processed={Processed} skipped={Skipped}");
+        Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_PopAborted), reason.GameText(), Processed, Skipped));
         FinishRun();
     }
 
@@ -221,7 +224,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
             try { Log.Error($"[Mogmail] pop tick exception: {ex}"); } catch { }
             try
             {
-                if (State != RunState.Idle) Abort("tick exception");
+                if (State != RunState.Idle) Abort(new RunLabel(nameof(Strings.Reason_TickException)));
                 if (_armed) Disarm("tick exception");
             }
             catch
@@ -244,7 +247,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
 
         if (!GatesValid(out var reason))
         {
-            Abort(reason);
+            Abort(new RunLabel(reason));
             return;
         }
 
@@ -311,7 +314,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
         var am = ActionManager.Instance();
         if (am == null)
         {
-            Abort("action manager unavailable");
+            Abort(new RunLabel(nameof(Strings.Reason_ActionManagerUnavailable)));
             return false;
         }
 
@@ -363,7 +366,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
             var mgr = InventoryManager.Instance();
             if (mgr != null && mgr->GetEmptySlotsInBag() == 0)
             {
-                Abort("bags full");
+                Abort(new RunLabel(nameof(Strings.Reason_BagsFull)));
                 return false;
             }
         }
@@ -623,7 +626,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
     private void CheckConsecutiveSkipAbort()
     {
         if (_consecutiveSkips >= ConsecutiveSkipAbortThreshold)
-            Abort($"{ConsecutiveSkipAbortThreshold} consecutive skips");
+            Abort(new RunLabel(nameof(Strings.Reason_ConsecutiveSkips), new RunLabel(ConsecutiveSkipAbortThreshold.ToString(), Fixed: true)));
     }
 
     private bool InvokeUse(uint itemId)
@@ -647,7 +650,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
         if (am == null)
         {
             Log.Warning("[Mogmail] ActionManager unavailable. Aborting pop.");
-            Abort("action manager unavailable");
+            Abort(new RunLabel(nameof(Strings.Reason_ActionManagerUnavailable)));
             return true;
         }
 
@@ -718,23 +721,23 @@ public sealed unsafe class AttachmentPopManager : IDisposable
     private static bool PopHardBlocked(out string reason)
     {
         reason = "";
-        if (!Plugin.ClientState.IsLoggedIn) { reason = "logged out"; return true; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = "zoning"; return true; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = "zoning"; return true; }
-        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = "cutscene"; return true; }
-        if (Plugin.Condition[ConditionFlag.WatchingCutscene]) { reason = "cutscene"; return true; }
-        if (Plugin.Condition[ConditionFlag.WatchingCutscene78]) { reason = "cutscene"; return true; }
-        if (Plugin.Condition[ConditionFlag.InCombat]) { reason = "in combat"; return true; }
-        if (Plugin.Condition[ConditionFlag.Unconscious]) { reason = "unconscious"; return true; }
-        if (Plugin.Condition[ConditionFlag.TradeOpen]) { reason = "trading"; return true; }
-        if (Plugin.Condition[ConditionFlag.Mounted]) { reason = "mounted"; return true; }
-        if (Plugin.Condition[ConditionFlag.Mounting]) { reason = "mounting"; return true; }
-        if (Plugin.Condition[ConditionFlag.Mounting71]) { reason = "mounting"; return true; }
-        if (Plugin.Condition[ConditionFlag.MountOrOrnamentTransition]) { reason = "mounting"; return true; }
+        if (!Plugin.ClientState.IsLoggedIn) { reason = nameof(Strings.Reason_LoggedOut); return true; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = nameof(Strings.Reason_Zoning); return true; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = nameof(Strings.Reason_Zoning); return true; }
+        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = nameof(Strings.Reason_Cutscene); return true; }
+        if (Plugin.Condition[ConditionFlag.WatchingCutscene]) { reason = nameof(Strings.Reason_Cutscene); return true; }
+        if (Plugin.Condition[ConditionFlag.WatchingCutscene78]) { reason = nameof(Strings.Reason_Cutscene); return true; }
+        if (Plugin.Condition[ConditionFlag.InCombat]) { reason = nameof(Strings.Reason_InCombat); return true; }
+        if (Plugin.Condition[ConditionFlag.Unconscious]) { reason = nameof(Strings.Reason_Unconscious); return true; }
+        if (Plugin.Condition[ConditionFlag.TradeOpen]) { reason = nameof(Strings.Reason_Trading); return true; }
+        if (Plugin.Condition[ConditionFlag.Mounted]) { reason = nameof(Strings.Reason_Mounted); return true; }
+        if (Plugin.Condition[ConditionFlag.Mounting]) { reason = nameof(Strings.Reason_Mounting); return true; }
+        if (Plugin.Condition[ConditionFlag.Mounting71]) { reason = nameof(Strings.Reason_Mounting); return true; }
+        if (Plugin.Condition[ConditionFlag.MountOrOrnamentTransition]) { reason = nameof(Strings.Reason_Mounting); return true; }
 
         var player = Plugin.ObjectTable.LocalPlayer;
-        if (player == null) { reason = "no local player"; return true; }
-        if (player.IsDead) { reason = "dead"; return true; }
+        if (player == null) { reason = nameof(Strings.Reason_NoLocalPlayer); return true; }
+        if (player.IsDead) { reason = nameof(Strings.Reason_Dead); return true; }
         return false;
     }
 
@@ -781,7 +784,11 @@ public sealed unsafe class AttachmentPopManager : IDisposable
         reason = "";
         stillnessOk = false;
 
-        if (PopHardBlocked(out reason)) return false;
+        if (PopHardBlocked(out reason))
+        {
+            reason = Loc.Invariant(reason);
+            return false;
+        }
 
         var player = Plugin.ObjectTable.LocalPlayer;
         if (player == null) { reason = "no local player"; return false; }
@@ -842,7 +849,7 @@ public sealed unsafe class AttachmentPopManager : IDisposable
     private void Complete()
     {
         Log.Info($"[Mogmail] pop done. processed={Processed} skipped={Skipped}");
-        Common.Chat.Result($"pop: {Processed} done, {Skipped} skipped.");
+        Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_PopDone), Processed, Skipped));
         FinishRun();
     }
 

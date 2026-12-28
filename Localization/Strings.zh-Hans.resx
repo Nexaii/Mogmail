@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_TabGeneral" xml:space="preserve">
+    <value>常规</value>
+    <comment>en:c910d474</comment>
+  </data>
+  <data name="Settings_TabPop" xml:space="preserve">
+    <value>使用道具</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Settings_SupportTooltip" xml:space="preserve">
+    <value>支持插件</value>
+    <comment>en:21410158</comment>
+  </data>
+  <data name="Settings_ReportTooltip" xml:space="preserve">
+    <value>报告问题</value>
+    <comment>en:635ae219</comment>
+  </data>
+  <data name="Settings_InfoTooltip" xml:space="preserve">
+    <value>更新日志、日志和致谢</value>
+    <comment>en:b9a2b156</comment>
+  </data>
+  <data name="General_Deletion" xml:space="preserve">
+    <value>删除</value>
+    <comment>en:3f1e41fa</comment>
+  </data>
+  <data name="General_ConfirmBeforeDelete" xml:space="preserve">
+    <value>删除前确认</value>
+    <comment>en:e50478c6</comment>
+  </data>
+  <data name="General_ConfirmBeforeDeleteHelp" xml:space="preserve">
+    <value>批量删除和「获取 + 删除」前弹出确认窗口。</value>
+    <comment>en:ce9776be</comment>
+  </data>
+  <data name="General_IncludeGM" xml:space="preserve">
+    <value>包括游戏管理员邮件</value>
+    <comment>en:52df3804</comment>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>通知</value>
+    <comment>en:78801183</comment>
+  </data>
+  <data name="General_GiftEcho" xml:space="preserve">
+    <value>在默语频道显示礼物赠送者</value>
+    <comment>en:9f9ba17a</comment>
+  </data>
+  <data name="General_GiftEchoHelp" xml:space="preserve">
+    <value>从礼物邮件领取附件时，在默语频道显示原赠送者和道具。</value>
+    <comment>en:8641ac70</comment>
+  </data>
+  <data name="General_Archive" xml:space="preserve">
+    <value>归档</value>
+    <comment>en:66f4804e</comment>
+  </data>
+  <data name="General_EnableArchive" xml:space="preserve">
+    <value>启用归档</value>
+    <comment>en:d456215c</comment>
+  </data>
+  <data name="General_EnableArchiveHelp" xml:space="preserve">
+    <value>按角色记录收到的邮件（发信人、附件、金币，阅读后含完整正文）。只保存在本地文件中。</value>
+    <comment>en:aee18636</comment>
+  </data>
+  <data name="General_OpenArchive" xml:space="preserve">
+    <value>打开归档</value>
+    <comment>en:907929fc</comment>
+  </data>
+  <data name="General_OpenArchiveHelp" xml:space="preserve">
+    <value>打开归档查看窗口。</value>
+    <comment>en:8bdf45d3</comment>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>语言</value>
+    <comment>en:a4fe6526</comment>
+  </data>
+  <data name="General_LanguageAutomatic" xml:space="preserve">
+    <value>自动【{0}】</value>
+    <comment>en:12d5ff57</comment>
+  </data>
+  <data name="General_LanguageHelp" xml:space="preserve">
+    <value>Mogmail 支持时跟随 Dalamud 的语言，否则使用英语。</value>
+    <comment>en:cd34109d</comment>
+  </data>
+  <data name="General_Reset" xml:space="preserve">
+    <value>恢复默认</value>
+    <comment>en:e240e635</comment>
+  </data>
+  <data name="General_ResetHelp" xml:space="preserve">
+    <value>将 Mogmail 的所有设置恢复为安装时的默认值。</value>
+    <comment>en:64b23d87</comment>
+  </data>
+  <data name="General_ResetQuestion" xml:space="preserve">
+    <value>确定要将 Mogmail 的所有设置恢复为默认吗？</value>
+    <comment>en:b3f6c0e4</comment>
+  </data>
+  <data name="General_ResetYes" xml:space="preserve">
+    <value>是，恢复默认</value>
+    <comment>en:4bb21d8b</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>取消</value>
+    <comment>en:19766ed6</comment>
+  </data>
+  <data name="Pop_AutoPop" xml:space="preserve">
+    <value>自动使用</value>
+    <comment>en:2f3ba6b1</comment>
+  </data>
+  <data name="Pop_AutoPopAfterTake" xml:space="preserve">
+    <value>「获取」后自动使用道具</value>
+    <comment>en:30971aa8</comment>
+  </data>
+  <data name="Pop_Categories" xml:space="preserve">
+    <value>道具种类【已开启 {0}/{1}】</value>
+    <comment>en:6c4b80c2</comment>
+  </data>
+  <data name="Pop_EnableAll" xml:space="preserve">
+    <value>全部开启</value>
+    <comment>en:06f08e7c</comment>
+  </data>
+  <data name="Pop_DisableAll" xml:space="preserve">
+    <value>全部关闭</value>
+    <comment>en:6cb2279d</comment>
+  </data>
+  <data name="Pop_Sensitive" xml:space="preserve">
+    <value>敏感道具</value>
+    <comment>en:9544b2e5</comment>
+  </data>
+  <data name="Pop_SensitiveNote" xml:space="preserve">
+    <value>需手动开启。每次最多使用 1 个。</value>
+    <comment>en:bf8c8053</comment>
+  </data>
+  <data name="Pop_AllowFantasia" xml:space="preserve">
+    <value>允许：幻想药</value>
+    <comment>en:e7bf8876</comment>
+  </data>
+  <data name="Pop_AllowMsq" xml:space="preserve">
+    <value>允许：主线任务冒险录</value>
+    <comment>en:3941fe43</comment>
+  </data>
+  <data name="Pop_AllowHerosJourney" xml:space="preserve">
+    <value>允许：职业冒险录</value>
+    <comment>en:dfa728cb</comment>
+  </data>
+  <data name="Pop_AllowRetainersJourney" xml:space="preserve">
+    <value>允许：雇员冒险录</value>
+    <comment>en:ad6a9d01</comment>
+  </data>
+  <data name="Category_Minion" xml:space="preserve">
+    <value>宠物</value>
+    <comment>en:97948dfa</comment>
+  </data>
+  <data name="Category_Barding" xml:space="preserve">
+    <value>陆行鸟装甲</value>
+    <comment>en:4278672e</comment>
+  </data>
+  <data name="Category_Mount" xml:space="preserve">
+    <value>坐骑</value>
+    <comment>en:0df9565a</comment>
+  </data>
+  <data name="Category_SecretRecipeBook" xml:space="preserve">
+    <value>秘籍</value>
+    <comment>en:31e3d015</comment>
+  </data>
+  <data name="Category_UnlockLink" xml:space="preserve">
+    <value>解锁道具</value>
+    <comment>en:0fbd0659</comment>
+  </data>
+  <data name="Category_UnlockLinkHelp" xml:space="preserve">
+    <value>情感动作、发型和详细地图。</value>
+    <comment>en:6fda994f</comment>
+  </data>
+  <data name="Category_TripleTriadCard" xml:space="preserve">
+    <value>九宫幻卡</value>
+    <comment>en:155ccd14</comment>
+  </data>
+  <data name="Category_FolkloreTome" xml:space="preserve">
+    <value>传承录</value>
+    <comment>en:8ff264c5</comment>
+  </data>
+  <data name="Category_FieldNotes" xml:space="preserve">
+    <value>战果记录</value>
+    <comment>en:27c0b63f</comment>
+  </data>
+  <data name="Category_Ornament" xml:space="preserve">
+    <value>时尚配饰</value>
+    <comment>en:db13e66c</comment>
+  </data>
+  <data name="Category_OrchestrionRoll" xml:space="preserve">
+    <value>管弦乐琴乐谱</value>
+    <comment>en:956765e1</comment>
+  </data>
+  <data name="Category_FramersKit" xml:space="preserve">
+    <value>肖像教材</value>
+    <comment>en:f42e489c</comment>
+  </data>
+  <data name="Category_Glasses" xml:space="preserve">
+    <value>眼镜</value>
+    <comment>en:eb25ede2</comment>
+  </data>
+  <data name="Category_CompanySealVouchers" xml:space="preserve">
+    <value>军票兑换券</value>
+    <comment>en:21fe2cf8</comment>
+  </data>
+  <data name="Category_OccultRecords" xml:space="preserve">
+    <value>调查记录</value>
+    <comment>en:cce2766c</comment>
+  </data>
+  <data name="Category_SoulShards" xml:space="preserve">
+    <value>灵魂碎晶</value>
+    <comment>en:e431c666</comment>
+  </data>
+  <data name="Category_Gifts" xml:space="preserve">
+    <value>礼物</value>
+    <comment>en:67a025d8</comment>
+  </data>
+  <data name="Category_GiftsHelp" xml:space="preserve">
+    <value>礼物箱。</value>
+    <comment>en:a39a4e5a</comment>
+  </data>
+  <data name="Toolbar_Take" xml:space="preserve">
+    <value>获取</value>
+    <comment>en:8b862ba4</comment>
+  </data>
+  <data name="Toolbar_TakeHelp" xml:space="preserve">
+    <value>左键：领取附件。
+右键：领取后删除。</value>
+    <comment>en:e3c31bf3</comment>
+  </data>
+  <data name="Toolbar_ReadAll" xml:space="preserve">
+    <value>全部已读</value>
+    <comment>en:2a17fe58</comment>
+  </data>
+  <data name="Toolbar_ReadAllHelp" xml:space="preserve">
+    <value>左键：全部标记为已读。
+右键：全部标记为已读后删除。</value>
+    <comment>en:6699827c</comment>
+  </data>
+  <data name="Toolbar_Delete" xml:space="preserve">
+    <value>删除</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Toolbar_DeleteHelp" xml:space="preserve">
+    <value>按所选范围删除邮件。关闭「删除前确认」时，使用上次选择的范围。</value>
+    <comment>en:5b5a5e22</comment>
+  </data>
+  <data name="Toolbar_Pop" xml:space="preserve">
+    <value>使用</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Toolbar_PopHelp" xml:space="preserve">
+    <value>立即使用道具。也可输入：/mogmail pop</value>
+    <comment>en:aab4bb51</comment>
+  </data>
+  <data name="Toolbar_AutoPopOn" xml:space="preserve">
+    <value>自动使用：开启</value>
+    <comment>en:8170bd1e</comment>
+  </data>
+  <data name="Toolbar_AutoPopOff" xml:space="preserve">
+    <value>自动使用：关闭</value>
+    <comment>en:7e3fa60c</comment>
+  </data>
+  <data name="Toolbar_AutoPopHelp" xml:space="preserve">
+    <value>获取后自动使用道具。</value>
+    <comment>en:bf31480c</comment>
+  </data>
+  <data name="Toolbar_Side" xml:space="preserve">
+    <value>换边</value>
+    <comment>en:630ef00b</comment>
+  </data>
+  <data name="Toolbar_SideHelp" xml:space="preserve">
+    <value>将工具栏切换到另一侧。</value>
+    <comment>en:ff0b4914</comment>
+  </data>
+  <data name="Toolbar_Settings" xml:space="preserve">
+    <value>设置</value>
+    <comment>en:74a883a0</comment>
+  </data>
+  <data name="Toolbar_SettingsHelp" xml:space="preserve">
+    <value>打开设置。</value>
+    <comment>en:e554ca32</comment>
+  </data>
+  <data name="Run_TakeAttachments" xml:space="preserve">
+    <value>获取附件</value>
+    <comment>en:f590401b</comment>
+  </data>
+  <data name="Run_TakeAndDelete" xml:space="preserve">
+    <value>获取 + 删除</value>
+    <comment>en:09efd208</comment>
+  </data>
+  <data name="Run_ReadAll" xml:space="preserve">
+    <value>全部已读</value>
+    <comment>en:2a17fe58</comment>
+  </data>
+  <data name="Run_ReadAllAndDelete" xml:space="preserve">
+    <value>全部已读 + 删除</value>
+    <comment>en:6e02d913</comment>
+  </data>
+  <data name="Run_Delete" xml:space="preserve">
+    <value>删除</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Run_DeleteEmpty" xml:space="preserve">
+    <value>删除（无附件）</value>
+    <comment>en:d356e0b5</comment>
+  </data>
+  <data name="Run_DeleteReadEmpty" xml:space="preserve">
+    <value>删除（已读且无附件）</value>
+    <comment>en:bda66b4e</comment>
+  </data>
+  <data name="Run_DeleteSystem" xml:space="preserve">
+    <value>删除（系统）</value>
+    <comment>en:a75e6100</comment>
+  </data>
+  <data name="Run_DeleteAll" xml:space="preserve">
+    <value>删除（全部）</value>
+    <comment>en:e719044e</comment>
+  </data>
+  <data name="Run_ThenDeleteTaken" xml:space="preserve">
+    <value>{0} -&gt; 删除（已获取）</value>
+    <comment>en:3fc312c6</comment>
+  </data>
+  <data name="Run_ThenDeleteReadEmpty" xml:space="preserve">
+    <value>{0} -&gt; 删除（已读且无附件）</value>
+    <comment>en:a11af4a3</comment>
+  </data>
+  <data name="Confirm_DeleteTitle" xml:space="preserve">
+    <value>删除</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Confirm_ChooseScope" xml:space="preserve">
+    <value>选择范围：</value>
+    <comment>en:cf9d41aa</comment>
+  </data>
+  <data name="Confirm_ScopeEmpty" xml:space="preserve">
+    <value>无附件</value>
+    <comment>en:21c351df</comment>
+  </data>
+  <data name="Confirm_ScopeReadEmpty" xml:space="preserve">
+    <value>已读且无附件</value>
+    <comment>en:6ca6f059</comment>
+  </data>
+  <data name="Confirm_ScopeSystem" xml:space="preserve">
+    <value>系统（特典与商城道具）</value>
+    <comment>en:ddc1ba9f</comment>
+  </data>
+  <data name="Confirm_ScopeAll" xml:space="preserve">
+    <value>全部邮件</value>
+    <comment>en:c8012594</comment>
+  </data>
+  <data name="Confirm_WillDelete" xml:space="preserve">
+    <value>将删除 {0} 封邮件。</value>
+    <comment>en:f2526da9</comment>
+  </data>
+  <data name="Confirm_Senders" xml:space="preserve">
+    <value>发信人：</value>
+    <comment>en:624a656e</comment>
+  </data>
+  <data name="Confirm_MoreSenders" xml:space="preserve">
+    <value>以及另外 {0} 封邮件。</value>
+    <comment>en:d5d45543</comment>
+  </data>
+  <data name="Confirm_SkippedAttachments" xml:space="preserve">
+    <value>{0} 封邮件有未领取的附件，将被跳过。请先使用「获取附件」。</value>
+    <comment>en:cb4bca00</comment>
+  </data>
+  <data name="Confirm_GmProtected" xml:space="preserve">
+    <value>{0} 封游戏管理员邮件受保护，将会保留。</value>
+    <comment>en:bdf24088</comment>
+  </data>
+  <data name="Confirm_Delete" xml:space="preserve">
+    <value>删除</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Common_DontAskAgain" xml:space="preserve">
+    <value>不再询问</value>
+    <comment>en:1a6eb57d</comment>
+  </data>
+  <data name="Common_DontAskAgainHelp" xml:space="preserve">
+    <value>可在「设置 &gt; 常规 &gt; 删除前确认」中重新开启。</value>
+    <comment>en:627dd82b</comment>
+  </data>
+  <data name="TakeDelete_Title" xml:space="preserve">
+    <value>获取 + 删除</value>
+    <comment>en:09efd208</comment>
+  </data>
+  <data name="TakeDelete_Question" xml:space="preserve">
+    <value>确定要从 {0} 封邮件中领取附件，然后删除这些邮件吗？</value>
+    <comment>en:7692622d</comment>
+  </data>
+  <data name="TakeDelete_Confirm" xml:space="preserve">
+    <value>确定</value>
+    <comment>en:eebdd24a</comment>
+  </data>
+  <data name="SensitivePop_Title" xml:space="preserve">
+    <value>敏感道具</value>
+    <comment>en:8572e7bb</comment>
+  </data>
+  <data name="SensitivePop_Detected" xml:space="preserve">
+    <value>背包中发现 {0} 个敏感道具：</value>
+    <comment>en:5450f639</comment>
+  </data>
+  <data name="SensitivePop_Warning" xml:space="preserve">
+    <value>本次最多使用其中 1 个。使用后无法撤销。确定要继续吗？</value>
+    <comment>en:38ebaac3</comment>
+  </data>
+  <data name="SensitivePop_NoHint" xml:space="preserve">
+    <value>选择「否」则不使用任何敏感道具，照常继续。</value>
+    <comment>en:eb0fe852</comment>
+  </data>
+  <data name="SensitivePop_No" xml:space="preserve">
+    <value>否</value>
+    <comment>en:1ea442a1</comment>
+  </data>
+  <data name="SensitivePop_Yes" xml:space="preserve">
+    <value>是，最多允许 1 个</value>
+    <comment>en:43b3d749</comment>
+  </data>
+  <data name="Overlay_PopArmed" xml:space="preserve">
+    <value>等待使用</value>
+    <comment>en:4b33eb00</comment>
+  </data>
+  <data name="Overlay_Pop" xml:space="preserve">
+    <value>使用</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Overlay_PopProgress" xml:space="preserve">
+    <value>使用 {0}/{1}</value>
+    <comment>en:52560e20</comment>
+  </data>
+  <data name="Overlay_Stop" xml:space="preserve">
+    <value>停止</value>
+    <comment>en:cae7d57b</comment>
+  </data>
+  <data name="Chat_RunDone" xml:space="preserve">
+    <value>{0}：完成 {1}，跳过 {2}。</value>
+    <comment>en:a7efb0a5</comment>
+  </data>
+  <data name="Chat_ClaimAborted" xml:space="preserve">
+    <value>已中止（{0}）。完成 {1}，跳过 {2}。</value>
+    <comment>en:c0741aa8</comment>
+  </data>
+  <data name="Chat_ReadAllDone" xml:space="preserve">
+    <value>{0}：已读 {1}，跳过 {2}。</value>
+    <comment>en:78aa1264</comment>
+  </data>
+  <data name="Chat_ReadAllAborted" xml:space="preserve">
+    <value>{0} 已中止（{1}）。完成 {2}，跳过 {3}。</value>
+    <comment>en:4b5c6932</comment>
+  </data>
+  <data name="Chat_NoReadEmpty" xml:space="preserve">
+    <value>{0}：没有已读且无附件的邮件。</value>
+    <comment>en:4b3970f2</comment>
+  </data>
+  <data name="Chat_ReadAllUnavailable" xml:space="preserve">
+    <value>全部已读：RequestLetterDetail 不可用，无法标记已读。</value>
+    <comment>en:e4e1ae9a</comment>
+  </data>
+  <data name="Chat_ReadAllNothing" xml:space="preserve">
+    <value>全部已读：没有需要标记的邮件。</value>
+    <comment>en:b4e6dba8</comment>
+  </data>
+  <data name="Chat_ArchiveDisabled" xml:space="preserve">
+    <value>归档未启用。请在「设置 &gt; 常规 &gt; 归档」中启用。</value>
+    <comment>en:f68446e4</comment>
+  </data>
+  <data name="Chat_UnknownSubcommand" xml:space="preserve">
+    <value>未知的次级指令「{0}」。可用：pop、stop、archive。</value>
+    <comment>en:00c048f8</comment>
+  </data>
+  <data name="Chat_PopRunning" xml:space="preserve">
+    <value>道具使用已在进行中。</value>
+    <comment>en:70c56e9c</comment>
+  </data>
+  <data name="Chat_PopNeedsLogin" xml:space="preserve">
+    <value>使用道具需要先登录。</value>
+    <comment>en:2826b3f1</comment>
+  </data>
+  <data name="Chat_PopNoItems" xml:space="preserve">
+    <value>使用道具：背包中没有可收录的道具。</value>
+    <comment>en:b0bc17b2</comment>
+  </data>
+  <data name="Chat_PopAllUnlocked" xml:space="preserve">
+    <value>使用道具：全部 {0} 个可收录道具均已解锁。</value>
+    <comment>en:4da9a5d3</comment>
+  </data>
+  <data name="Chat_PopAllDisabled" xml:space="preserve">
+    <value>使用道具：全部 {0} 个可收录道具都属于已关闭的种类。</value>
+    <comment>en:b5b124b0</comment>
+  </data>
+  <data name="Chat_PopSkippedBoth" xml:space="preserve">
+    <value>使用道具：{0} 个已解锁，{1} 个属于已关闭的种类。</value>
+    <comment>en:5deb86cf</comment>
+  </data>
+  <data name="Chat_PopStarted" xml:space="preserve">
+    <value>开始使用，共 {0} 个道具。</value>
+    <comment>en:5b3651c2</comment>
+  </data>
+  <data name="Chat_PopAborted" xml:space="preserve">
+    <value>道具使用已中止（{0}）。完成 {1}，跳过 {2}。</value>
+    <comment>en:ee08fdf2</comment>
+  </data>
+  <data name="Chat_PopDone" xml:space="preserve">
+    <value>使用道具：完成 {0}，跳过 {1}。</value>
+    <comment>en:4ad84fa7</comment>
+  </data>
+  <data name="Chat_NoAttachments" xml:space="preserve">
+    <value>没有可领取附件的邮件。</value>
+    <comment>en:ae266187</comment>
+  </data>
+  <data name="Chat_NoMatchingLetters" xml:space="preserve">
+    <value>{0}：没有符合条件的邮件。</value>
+    <comment>en:cf63d030</comment>
+  </data>
+  <data name="Chat_GiftEcho" xml:space="preserve">
+    <value>来自「{0}」的礼物：{1}</value>
+    <comment>en:0276eb33</comment>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>、</value>
+    <comment>en:0a07f659</comment>
+  </data>
+  <data name="Chat_ItemCount" xml:space="preserve">
+    <value>{0}×{1}</value>
+    <comment>en:01c87b98</comment>
+  </data>
+  <data name="Chat_Gil" xml:space="preserve">
+    <value>{0:N0} 金币</value>
+    <comment>en:2ad4bfde</comment>
+  </data>
+  <data name="Command_Help" xml:space="preserve">
+    <value>打开设置。次级指令：pop（使用背包中的道具）、stop（中止当前操作）、archive（打开归档窗口）。</value>
+    <comment>en:9aeebbdb</comment>
+  </data>
+  <data name="Reason_LoggedOut" xml:space="preserve">
+    <value>已登出</value>
+    <comment>en:8ee5b1ab</comment>
+  </data>
+  <data name="Reason_MailboxProxyUnavailable" xml:space="preserve">
+    <value>邮箱代理不可用</value>
+    <comment>en:5511197b</comment>
+  </data>
+  <data name="Reason_MailboxClosed" xml:space="preserve">
+    <value>邮箱已关闭</value>
+    <comment>en:556f18e5</comment>
+  </data>
+  <data name="Reason_Zoning" xml:space="preserve">
+    <value>切换区域中</value>
+    <comment>en:c5673d0d</comment>
+  </data>
+  <data name="Reason_Cutscene" xml:space="preserve">
+    <value>过场动画中</value>
+    <comment>en:d6b30a45</comment>
+  </data>
+  <data name="Reason_SessionTimeout" xml:space="preserve">
+    <value>操作超时</value>
+    <comment>en:4555aa01</comment>
+  </data>
+  <data name="Reason_InCombat" xml:space="preserve">
+    <value>战斗中</value>
+    <comment>en:86bdd227</comment>
+  </data>
+  <data name="Reason_Unconscious" xml:space="preserve">
+    <value>失去意识</value>
+    <comment>en:30bc67a7</comment>
+  </data>
+  <data name="Reason_Trading" xml:space="preserve">
+    <value>交易中</value>
+    <comment>en:0035e3be</comment>
+  </data>
+  <data name="Reason_Mounted" xml:space="preserve">
+    <value>骑乘中</value>
+    <comment>en:6704cfb8</comment>
+  </data>
+  <data name="Reason_Mounting" xml:space="preserve">
+    <value>正在乘上坐骑</value>
+    <comment>en:81ec4cbe</comment>
+  </data>
+  <data name="Reason_NoLocalPlayer" xml:space="preserve">
+    <value>未找到角色</value>
+    <comment>en:2a21711e</comment>
+  </data>
+  <data name="Reason_Dead" xml:space="preserve">
+    <value>无法战斗</value>
+    <comment>en:28a3a5e8</comment>
+  </data>
+  <data name="Reason_UserCommand" xml:space="preserve">
+    <value>用户指令</value>
+    <comment>en:e3d75986</comment>
+  </data>
+  <data name="Reason_UserCancelled" xml:space="preserve">
+    <value>用户取消</value>
+    <comment>en:5dd143e0</comment>
+  </data>
+  <data name="Reason_TickException" xml:space="preserve">
+    <value>运行时异常</value>
+    <comment>en:b7959a8a</comment>
+  </data>
+  <data name="Reason_ActionManagerUnavailable" xml:space="preserve">
+    <value>动作管理器不可用</value>
+    <comment>en:daf55321</comment>
+  </data>
+  <data name="Reason_BagsFull" xml:space="preserve">
+    <value>背包已满</value>
+    <comment>en:ea8ae7df</comment>
+  </data>
+  <data name="Reason_ConsecutiveSkips" xml:space="preserve">
+    <value>连续跳过 {0} 次</value>
+    <comment>en:e0238cb1</comment>
+  </data>
+  <data name="Archive_Title" xml:space="preserve">
+    <value>Mogmail 邮件归档</value>
+    <comment>en:26160768</comment>
+  </data>
+  <data name="Archive_Footer" xml:space="preserve">
+    <value>已存邮件：{0:N0}</value>
+    <comment>en:1352bf2c</comment>
+  </data>
+  <data name="Archive_FooterSelected" xml:space="preserve">
+    <value>已存邮件：{0:N0}  |  已选：{1:N0}</value>
+    <comment>en:3e2d7fc5</comment>
+  </data>
+  <data name="Archive_ExportAll" xml:space="preserve">
+    <value>全部导出</value>
+    <comment>en:9433c1e5</comment>
+  </data>
+  <data name="Archive_ExportAllHelp" xml:space="preserve">
+    <value>将当前筛选结果保存为 .md 文件。</value>
+    <comment>en:f7d62b11</comment>
+  </data>
+  <data name="Archive_ResetAll" xml:space="preserve">
+    <value>全部清除</value>
+    <comment>en:e1c51809</comment>
+  </data>
+  <data name="Archive_ResetAllHelp" xml:space="preserve">
+    <value>清除该角色的所有已存邮件。</value>
+    <comment>en:de90ff21</comment>
+  </data>
+  <data name="Archive_ResetQuestion" xml:space="preserve">
+    <value>确定要清除该角色的全部记录吗？</value>
+    <comment>en:2ca76389</comment>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>是</value>
+    <comment>en:85a39ab3</comment>
+  </data>
+  <data name="Archive_SearchHint" xml:space="preserve">
+    <value>搜索发信人、日期、道具、正文</value>
+    <comment>en:e4574291</comment>
+  </data>
+  <data name="Archive_CategoryAll" xml:space="preserve">
+    <value>全部</value>
+    <comment>en:a52ace42</comment>
+  </data>
+  <data name="Archive_CategoryFriends" xml:space="preserve">
+    <value>好友</value>
+    <comment>en:bd104d1b</comment>
+  </data>
+  <data name="Archive_CategoryGM" xml:space="preserve">
+    <value>游戏管理员</value>
+    <comment>en:b3910ba4</comment>
+  </data>
+  <data name="Archive_CategoryPurchases" xml:space="preserve">
+    <value>特典与商城道具</value>
+    <comment>en:0e04f4ce</comment>
+  </data>
+  <data name="Archive_CategoryOther" xml:space="preserve">
+    <value>其他（{0}）</value>
+    <comment>en:1af124d0</comment>
+  </data>
+  <data name="Archive_NoMatches" xml:space="preserve">
+    <value>没有符合筛选条件的记录。</value>
+    <comment>en:b994e773</comment>
+  </data>
+  <data name="Archive_PickLetter" xml:space="preserve">
+    <value>从列表中选择一封邮件查看详情。</value>
+    <comment>en:8cb0e692</comment>
+  </data>
+  <data name="Archive_From" xml:space="preserve">
+    <value>发信人</value>
+    <comment>en:21819769</comment>
+  </data>
+  <data name="Archive_Date" xml:space="preserve">
+    <value>日期</value>
+    <comment>en:99c40ab4</comment>
+  </data>
+  <data name="Archive_Category" xml:space="preserve">
+    <value>种类</value>
+    <comment>en:292c06f0</comment>
+  </data>
+  <data name="Archive_Gil" xml:space="preserve">
+    <value>金币</value>
+    <comment>en:1c41c2a1</comment>
+  </data>
+  <data name="Archive_Attachments" xml:space="preserve">
+    <value>附件</value>
+    <comment>en:634de114</comment>
+  </data>
+  <data name="Archive_Body" xml:space="preserve">
+    <value>正文</value>
+    <comment>en:6ccaa641</comment>
+  </data>
+  <data name="Archive_ItemCount" xml:space="preserve">
+    <value>{0}×{1}</value>
+    <comment>en:01c87b98</comment>
+  </data>
+  <data name="Archive_BodyEmpty" xml:space="preserve">
+    <value>（空）</value>
+    <comment>en:d29a0939</comment>
+  </data>
+  <data name="Archive_BodyUnread" xml:space="preserve">
+    <value>（未读：在游戏中打开这封邮件即可记录正文）</value>
+    <comment>en:67ca17f1</comment>
+  </data>
+  <data name="Archive_Selected" xml:space="preserve">
+    <value>已选 {0:N0} 封邮件</value>
+    <comment>en:351462e0</comment>
+  </data>
+  <data name="Archive_Hidden" xml:space="preserve">
+    <value>当前筛选隐藏了 {0:N0} 封邮件</value>
+    <comment>en:222d49c1</comment>
+  </data>
+  <data name="Archive_TotalGil" xml:space="preserve">
+    <value>金币合计</value>
+    <comment>en:e30dfb92</comment>
+  </data>
+  <data name="Archive_TotalAttachments" xml:space="preserve">
+    <value>附件合计</value>
+    <comment>en:d85b60e4</comment>
+  </data>
+  <data name="Archive_Senders" xml:space="preserve">
+    <value>发信人</value>
+    <comment>en:ba10639c</comment>
+  </data>
+  <data name="Archive_Range" xml:space="preserve">
+    <value>时间范围</value>
+    <comment>en:5de74a81</comment>
+  </data>
+  <data name="Archive_RangeValue" xml:space="preserve">
+    <value>{0} 至 {1}</value>
+    <comment>en:c1e3e989</comment>
+  </data>
+  <data name="Archive_ExportSelected" xml:space="preserve">
+    <value>导出所选</value>
+    <comment>en:7065bfb9</comment>
+  </data>
+  <data name="Archive_ExportSelectedHelp" xml:space="preserve">
+    <value>将所选邮件保存为 .md 文件。</value>
+    <comment>en:66e8e8de</comment>
+  </data>
+  <data name="Archive_ClearSelection" xml:space="preserve">
+    <value>取消选择</value>
+    <comment>en:c52ff5ea</comment>
+  </data>
+  <data name="Archive_DeleteSelected" xml:space="preserve">
+    <value>删除所选</value>
+    <comment>en:6662750e</comment>
+  </data>
+  <data name="Archive_DeleteSelectedHelp" xml:space="preserve">
+    <value>从本地归档中移除所有所选记录。</value>
+    <comment>en:f94a4666</comment>
+  </data>
+  <data name="Archive_DeleteSelectedQuestion" xml:space="preserve">
+    <value>确定要删除所选的 {0:N0} 条记录吗？</value>
+    <comment>en:eea16e17</comment>
+  </data>
+  <data name="Archive_Export" xml:space="preserve">
+    <value>导出</value>
+    <comment>en:36648955</comment>
+  </data>
+  <data name="Archive_ExportHelp" xml:space="preserve">
+    <value>将这封邮件保存为 .md 文件。</value>
+    <comment>en:4a8fc32d</comment>
+  </data>
+  <data name="Archive_DeleteEntry" xml:space="preserve">
+    <value>从归档中删除</value>
+    <comment>en:f1b0cbc8</comment>
+  </data>
+  <data name="Archive_DeleteEntryHelp" xml:space="preserve">
+    <value>从本地归档文件中移除这条记录。</value>
+    <comment>en:89b760db</comment>
+  </data>
+  <data name="Archive_DeleteEntryQuestion" xml:space="preserve">
+    <value>确定要删除这条记录吗？</value>
+    <comment>en:9458c150</comment>
+  </data>
+  <data name="Chat_ExportNothing" xml:space="preserve">
+    <value>没有可导出的记录。</value>
+    <comment>en:56111c66</comment>
+  </data>
+  <data name="Chat_Exported" xml:space="preserve">
+    <value>已将 {0} 条记录导出到 {1}</value>
+    <comment>en:07cb3124</comment>
+  </data>
+  <data name="Chat_ExportedOne" xml:space="preserve">
+    <value>已将 1 条记录导出到 {0}</value>
+    <comment>en:421cb205</comment>
+  </data>
+  <data name="Chat_ExportFailed" xml:space="preserve">
+    <value>导出失败：{0}</value>
+    <comment>en:aae317fc</comment>
+  </data>
+  <data name="Chat_ExportNotFound" xml:space="preserve">
+    <value>导出失败：未找到记录。</value>
+    <comment>en:d8614bf4</comment>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>Mogmail 邮件归档导出</value>
+    <comment>en:f79aa0b0</comment>
+  </data>
+  <data name="Export_Field" xml:space="preserve">
+    <value>{0}：{1}</value>
+    <comment>en:fb62fe2a</comment>
+  </data>
+  <data name="Export_FieldHeader" xml:space="preserve">
+    <value>{0}：</value>
+    <comment>en:14159dd9</comment>
+  </data>
+  <data name="Export_Character" xml:space="preserve">
+    <value>角色</value>
+    <comment>en:1405a63e</comment>
+  </data>
+  <data name="Export_Exported" xml:space="preserve">
+    <value>导出时间</value>
+    <comment>en:391065e4</comment>
+  </data>
+  <data name="Export_Entries" xml:space="preserve">
+    <value>记录数</value>
+    <comment>en:7cb76b4a</comment>
+  </data>
+  <data name="Export_Filter" xml:space="preserve">
+    <value>筛选</value>
+    <comment>en:638e249f</comment>
+  </data>
+  <data name="Export_FilterNone" xml:space="preserve">
+    <value>（无）</value>
+    <comment>en:552e4230</comment>
+  </data>
+  <data name="Export_FilterSingle" xml:space="preserve">
+    <value>单条记录</value>
+    <comment>en:98d733ba</comment>
+  </data>
+  <data name="Export_FilterSelection" xml:space="preserve">
+    <value>所选（{0}）</value>
+    <comment>en:f4105e22</comment>
+  </data>
+  <data name="Export_FilterCategory" xml:space="preserve">
+    <value>种类={0}</value>
+    <comment>en:ce1e5d2d</comment>
+  </data>
+  <data name="Export_FilterSearch" xml:space="preserve">
+    <value>搜索=「{0}」</value>
+    <comment>en:48ffd61f</comment>
+  </data>
+  <data name="Export_UnknownSender" xml:space="preserve">
+    <value>（未知发信人）</value>
+    <comment>en:e980d3aa</comment>
+  </data>
+  <data name="Export_UnknownCharacter" xml:space="preserve">
+    <value>（未知）</value>
+    <comment>en:8fe7794d</comment>
+  </data>
+  <data name="Export_ItemCount" xml:space="preserve">
+    <value>{0} × {1}</value>
+    <comment>en:cae2c3d9</comment>
+  </data>
+  <data name="Export_BodyUnread" xml:space="preserve">
+    <value>（未读：未记录正文）</value>
+    <comment>en:64792f74</comment>
+  </data>
+  <data name="Item_WithSuffix" xml:space="preserve">
+    <value>{0}{1}</value>
+    <comment>en:10866a9d</comment>
+  </data>
+  <data name="Item_HQ" xml:space="preserve">
+    <value>（优质）</value>
+    <comment>en:15ef0a7f</comment>
+  </data>
+  <data name="Item_Collectable" xml:space="preserve">
+    <value>（收藏品）</value>
+    <comment>en:51d32858</comment>
+  </data>
+  <data name="Item_Fallback" xml:space="preserve">
+    <value>道具 #{0}</value>
+    <comment>en:04af98b8</comment>
+  </data>
+  <data name="Info_TabChangelog" xml:space="preserve">
+    <value>更新日志</value>
+    <comment>en:ead07c84</comment>
+  </data>
+  <data name="Info_TabLogs" xml:space="preserve">
+    <value>日志</value>
+    <comment>en:ea2100dc</comment>
+  </data>
+  <data name="Info_TabCredits" xml:space="preserve">
+    <value>致谢</value>
+    <comment>en:2a6b24ad</comment>
+  </data>
+  <data name="Info_Page" xml:space="preserve">
+    <value>第 {0} 页，共 {1} 页</value>
+    <comment>en:da914a2a</comment>
+  </data>
+  <data name="Info_From" xml:space="preserve">
+    <value>发信人</value>
+    <comment>en:21819769</comment>
+  </data>
+  <data name="Info_To" xml:space="preserve">
+    <value>收信人</value>
+    <comment>en:f4b06ef6</comment>
+  </data>
+  <data name="Info_Subject" xml:space="preserve">
+    <value>主题</value>
+    <comment>en:68971283</comment>
+  </data>
+  <data name="Common_Number" xml:space="preserve">
+    <value>{0:N0}</value>
+    <comment>en:db3bb148</comment>
+  </data>
+</root>

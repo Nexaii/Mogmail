@@ -6,6 +6,7 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
+using Mogmail.Localization;
 using Mogmail.Models;
 using Mogmail.Services;
 using Mogmail.UI.Helpers;
@@ -14,12 +15,12 @@ namespace Mogmail.UI;
 
 public sealed class ArchiveWindow : Window
 {
-    private static readonly (string Label, int Value)[] CategoryOptions =
+    private static readonly (string LabelKey, int Value)[] CategoryOptions =
     {
-        ("All", -1),
-        ("Friends", 0),
-        ("GM", 2),
-        ("Purchases & Rewards", 1),
+        (nameof(Strings.Archive_CategoryAll), -1),
+        (nameof(Strings.Archive_CategoryFriends), 0),
+        (nameof(Strings.Archive_CategoryGM), 2),
+        (nameof(Strings.Archive_CategoryPurchases), 1),
     };
 
     private string _focusedKey = "";
@@ -36,8 +37,22 @@ public sealed class ArchiveWindow : Window
     private string _searchCacheFor = "";
     private int _searchCacheEntryCount = -1;
     private readonly Dictionary<string, string> _searchTextCache = new();
+    private int _searchCacheVersion = -1;
 
-    public ArchiveWindow() : base("Mogmail Archive##MogmailArchive", ImGuiWindowFlags.None)
+    private int _titleVersion = Loc.Version;
+    private readonly Loc.Cached<int> _footer = new();
+    private readonly Loc.Cached<int, int> _footerSelected = new();
+    private readonly Loc.Cached<int> _selectedText = new();
+    private readonly Loc.Cached<int> _hiddenText = new();
+    private readonly Loc.Cached<int> _deleteSelectedText = new();
+    private readonly Loc.Cached<uint> _gilText = new();
+    private readonly Loc.Cached<long> _totalGilText = new();
+    private readonly Loc.Cached<long> _totalAttachmentsText = new();
+    private readonly Loc.Cached<int> _senderCountText = new();
+    private (uint Min, uint Max, int Version, string Text) _range = (0, 0, -1, "");
+    private (string Key, int Count, int Version, string[] Lines) _attachments = ("", -1, -1, []);
+
+    public ArchiveWindow() : base($"{Strings.Archive_Title}###MogmailArchive", ImGuiWindowFlags.None)
     {
         Size = new Vector2(800, 500);
         SizeCondition = ImGuiCond.FirstUseEver;
@@ -45,6 +60,13 @@ public sealed class ArchiveWindow : Window
         {
             MinimumSize = new Vector2(540, 340),
         };
+    }
+
+    public override void PreDraw()
+    {
+        if (_titleVersion == Loc.Version) return;
+        WindowName = $"{Strings.Archive_Title}###MogmailArchive";
+        _titleVersion = Loc.Version;
     }
 
     public override void PreOpenCheck()
@@ -74,10 +96,9 @@ public sealed class ArchiveWindow : Window
     private void DrawFooter()
     {
         var count = Plugin.Instance.Archive.EntryCount;
-        if (_selected.Count > 0)
-            ImGui.TextUnformatted($"Stored letters: {count:N0}  |  Selected: {_selected.Count:N0}");
-        else
-            ImGui.TextUnformatted($"Stored letters: {count:N0}");
+        ImGui.TextUnformatted(_selected.Count > 0
+            ? _footerSelected.Get(nameof(Strings.Archive_FooterSelected), count, _selected.Count)
+            : _footer.Get(nameof(Strings.Archive_Footer), count));
     }
 
     private void DrawTopBar()
@@ -88,42 +109,43 @@ public sealed class ArchiveWindow : Window
             return;
         }
 
-        if (SettingsRows.PrimaryButton("Export All", "Save the currently filtered view to a .md file."))
+        if (SettingsRows.PrimaryButton(Strings.Archive_ExportAll, Strings.Archive_ExportAllHelp))
             OpenExportAllDialog();
         ImGui.SameLine();
-        if (SettingsRows.DangerButton("Reset All", "Erase every stored letter for this character."))
+        if (SettingsRows.DangerButton(Strings.Archive_ResetAll, Strings.Archive_ResetAllHelp))
             _confirmReset = true;
     }
 
     private void DrawResetConfirmInline()
     {
         using (ImRaii.PushColor(ImGuiCol.Text, Theme.ColorWarning))
-            ImGui.TextUnformatted("Reset all for this character?");
+            ImGui.TextUnformatted(Strings.Archive_ResetQuestion);
         ImGui.SameLine();
-        if (SettingsRows.DangerButton("Yes##archive-reset", new Vector2(80, 22)))
+        using var id = ImRaii.PushId("archive-reset");
+        if (SettingsRows.DangerButton(Strings.Common_Yes, Theme.ButtonSize(Strings.Common_Yes, 80, 22)))
         {
             Plugin.Instance.Archive.Reset();
             ClearSelection();
             _confirmReset = false;
         }
         ImGui.SameLine();
-        if (SettingsRows.PrimaryButton("Cancel##archive-reset", new Vector2(80, 22)))
+        if (SettingsRows.PrimaryButton(Strings.Common_Cancel, Theme.ButtonSize(Strings.Common_Cancel, 80, 22)))
             _confirmReset = false;
     }
 
     private void DrawFilterRow()
     {
-        ImGui.SetNextItemWidth(260f);
-        ImGui.InputTextWithHint("##archive-search", "Search sender, date, items, body", ref _searchFilter, 96);
+        ImGui.SetNextItemWidth(Math.Max(260f, ImGui.CalcTextSize(Strings.Archive_SearchHint).X + ImGui.GetStyle().FramePadding.X * 2f));
+        ImGui.InputTextWithHint("##archive-search", Strings.Archive_SearchHint, ref _searchFilter, 96);
 
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(180f);
-        if (ImGui.BeginCombo("##archive-category", CategoryOptions[_categoryIndex].Label))
+        ImGui.SetNextItemWidth(CategoryComboWidth());
+        if (ImGui.BeginCombo("##archive-category", Loc.Text(CategoryOptions[_categoryIndex].LabelKey)))
         {
             for (var i = 0; i < CategoryOptions.Length; i++)
             {
                 var isSelected = _categoryIndex == i;
-                if (ImGui.Selectable(CategoryOptions[i].Label, isSelected))
+                if (ImGui.Selectable(Loc.Text(CategoryOptions[i].LabelKey), isSelected))
                     _categoryIndex = i;
                 if (isSelected) ImGui.SetItemDefaultFocus();
             }
@@ -141,7 +163,7 @@ public sealed class ArchiveWindow : Window
         {
             DrawListEntries(entries);
             if (entries.Count == 0)
-                Theme.HelperText("No entries match the filter.");
+                Theme.HelperText(Strings.Archive_NoMatches);
         }
         ImGui.EndChild();
 
@@ -246,7 +268,7 @@ public sealed class ArchiveWindow : Window
 
         if (!Plugin.Instance.Archive.TryGetEntry(_focusedKey, out var selected))
         {
-            Theme.HelperText("Pick a letter from the list to view details.");
+            Theme.HelperText(Strings.Archive_PickLetter);
             return;
         }
         DrawDetailPane(selected);
@@ -254,25 +276,28 @@ public sealed class ArchiveWindow : Window
 
     private void DrawDetailPane(ArchiveEntry entry)
     {
-        ImGui.TextUnformatted($"From: {entry.Sender}");
-        ImGui.TextUnformatted($"Date: {FormatTimestamp(entry.Timestamp)}");
-        ImGui.TextUnformatted($"Category: {CategoryLabel(entry.Category)}");
-        if (entry.Gil > 0)
-            ImGui.TextUnformatted($"Gil: {entry.Gil:N0}");
+        var labelWidth = Math.Max(Math.Max(ImGui.CalcTextSize(Strings.Archive_From).X, ImGui.CalcTextSize(Strings.Archive_Date).X),
+            Math.Max(ImGui.CalcTextSize(Strings.Archive_Category).X, ImGui.CalcTextSize(Strings.Archive_Gil).X));
+        if (BeginFields("archiveDetailFields", labelWidth))
+        {
+            DrawFieldRow(Strings.Archive_From, entry.Sender);
+            DrawFieldRow(Strings.Archive_Date, FormatTimestamp(entry.Timestamp));
+            DrawFieldRow(Strings.Archive_Category, MailArchiveService.CategoryLabel(entry.Category));
+            if (entry.Gil > 0)
+                DrawFieldRow(Strings.Archive_Gil, _gilText.Get(nameof(Strings.Common_Number), entry.Gil));
+            ImGui.EndTable();
+        }
 
         if (entry.Attachments.Count > 0)
         {
             ImGui.Spacing();
-            Theme.HelperText("Attachments");
-            foreach (var a in entry.Attachments)
-            {
-                var name = LookupItemName(a.ItemId);
-                ImGui.BulletText(a.Count > 1 ? $"{name} x{a.Count}" : name);
-            }
+            Theme.HelperText(Strings.Archive_Attachments);
+            foreach (var line in AttachmentLines(entry))
+                ImGui.BulletText(line);
         }
 
         ImGui.Spacing();
-        Theme.HelperText("Body");
+        Theme.HelperText(Strings.Archive_Body);
         ImGui.TextWrapped(ResolveBodyDisplay(entry));
 
         ImGui.Spacing();
@@ -292,16 +317,16 @@ public sealed class ArchiveWindow : Window
         if (resolved.Count == 0)
         {
             ClearSelection();
-            Theme.HelperText("Pick a letter from the list to view details.");
+            Theme.HelperText(Strings.Archive_PickLetter);
             return;
         }
 
         var visibleKeys = new HashSet<string>(OrderedEntries().Select(e => e.Key));
         var hidden = resolved.Count(e => !visibleKeys.Contains(e.Key));
 
-        ImGui.TextUnformatted($"{resolved.Count:N0} letters selected");
+        ImGui.TextUnformatted(_selectedText.Get(nameof(Strings.Archive_Selected), resolved.Count));
         if (hidden > 0)
-            Theme.HelperText($"{hidden:N0} hidden by current filter");
+            Theme.HelperText(_hiddenText.Get(nameof(Strings.Archive_Hidden), hidden));
 
         ImGui.Spacing();
         var totalGil = resolved.Sum(e => (long)e.Gil);
@@ -310,20 +335,26 @@ public sealed class ArchiveWindow : Window
         var minTs = resolved.Min(e => e.Timestamp);
         var maxTs = resolved.Max(e => e.Timestamp);
 
-        if (totalGil > 0)
-            ImGui.TextUnformatted($"Total gil: {totalGil:N0}");
-        if (totalAttachments > 0)
-            ImGui.TextUnformatted($"Total attachments: {totalAttachments:N0}");
-        ImGui.TextUnformatted($"Senders: {senderCount:N0}");
-        ImGui.TextUnformatted($"Range: {FormatDateShort(minTs)} to {FormatDateShort(maxTs)}");
+        var labelWidth = Math.Max(Math.Max(ImGui.CalcTextSize(Strings.Archive_TotalGil).X, ImGui.CalcTextSize(Strings.Archive_TotalAttachments).X),
+            Math.Max(ImGui.CalcTextSize(Strings.Archive_Senders).X, ImGui.CalcTextSize(Strings.Archive_Range).X));
+        if (BeginFields("archiveBatchFields", labelWidth))
+        {
+            if (totalGil > 0)
+                DrawFieldRow(Strings.Archive_TotalGil, _totalGilText.Get(nameof(Strings.Common_Number), totalGil));
+            if (totalAttachments > 0)
+                DrawFieldRow(Strings.Archive_TotalAttachments, _totalAttachmentsText.Get(nameof(Strings.Common_Number), totalAttachments));
+            DrawFieldRow(Strings.Archive_Senders, _senderCountText.Get(nameof(Strings.Common_Number), senderCount));
+            DrawFieldRow(Strings.Archive_Range, RangeText(minTs, maxTs));
+            ImGui.EndTable();
+        }
 
         ImGui.Spacing();
         Theme.SpacingSeparator();
 
-        if (SettingsRows.PrimaryButton("Export Selected", "Save selected letters to a .md file."))
+        if (SettingsRows.PrimaryButton(Strings.Archive_ExportSelected, Strings.Archive_ExportSelectedHelp))
             OpenExportSelectedDialog(resolved);
         ImGui.SameLine();
-        if (SettingsRows.PrimaryButton("Clear Selection"))
+        if (SettingsRows.PrimaryButton(Strings.Archive_ClearSelection))
             ClearSelection();
         ImGui.Spacing();
         DrawBatchDeleteControls(resolved.Count);
@@ -333,15 +364,16 @@ public sealed class ArchiveWindow : Window
     {
         if (!_confirmBatchDelete)
         {
-            if (SettingsRows.DangerButton("Delete Selected", "Remove all selected entries from the local archive."))
+            if (SettingsRows.DangerButton(Strings.Archive_DeleteSelected, Strings.Archive_DeleteSelectedHelp))
                 _confirmBatchDelete = true;
             return;
         }
 
         using (ImRaii.PushColor(ImGuiCol.Text, Theme.ColorWarning))
-            ImGui.TextWrapped($"Delete {count:N0} selected entries?");
+            ImGui.TextWrapped(_deleteSelectedText.Get(nameof(Strings.Archive_DeleteSelectedQuestion), count));
 
-        if (SettingsRows.DangerButton("Yes##batch-del", new Vector2(80, 24)))
+        using var id = ImRaii.PushId("batch-del");
+        if (SettingsRows.DangerButton(Strings.Common_Yes, Theme.ButtonSize(Strings.Common_Yes, 80, 24)))
         {
             var keys = _selected.ToArray();
             Plugin.Instance.Archive.DeleteEntries(keys);
@@ -349,13 +381,13 @@ public sealed class ArchiveWindow : Window
             _confirmBatchDelete = false;
         }
         ImGui.SameLine();
-        if (SettingsRows.PrimaryButton("Cancel##batch-del", new Vector2(80, 24)))
+        if (SettingsRows.PrimaryButton(Strings.Common_Cancel, Theme.ButtonSize(Strings.Common_Cancel, 80, 24)))
             _confirmBatchDelete = false;
     }
 
     private void DrawEntryActions(ArchiveEntry entry)
     {
-        if (SettingsRows.PrimaryButton("Export", "Save this single letter to a .md file."))
+        if (SettingsRows.PrimaryButton(Strings.Archive_Export, Strings.Archive_ExportHelp))
             OpenSingleExportDialog(entry);
         ImGui.Spacing();
         DrawEntryDeleteControls(entry.Key);
@@ -365,15 +397,16 @@ public sealed class ArchiveWindow : Window
     {
         if (!_confirmEntryDelete)
         {
-            if (SettingsRows.DangerButton("Delete from archive", "Remove this entry from the local archive file."))
+            if (SettingsRows.DangerButton(Strings.Archive_DeleteEntry, Strings.Archive_DeleteEntryHelp))
                 _confirmEntryDelete = true;
             return;
         }
 
         using (ImRaii.PushColor(ImGuiCol.Text, Theme.ColorWarning))
-            ImGui.TextWrapped("Delete this entry?");
+            ImGui.TextWrapped(Strings.Archive_DeleteEntryQuestion);
 
-        if (SettingsRows.DangerButton("Yes##entry-del", new Vector2(80, 24)))
+        using var id = ImRaii.PushId("entry-del");
+        if (SettingsRows.DangerButton(Strings.Common_Yes, Theme.ButtonSize(Strings.Common_Yes, 80, 24)))
         {
             Plugin.Instance.Archive.DeleteEntry(key);
             _selected.Remove(key);
@@ -382,7 +415,7 @@ public sealed class ArchiveWindow : Window
             _confirmEntryDelete = false;
         }
         ImGui.SameLine();
-        if (SettingsRows.PrimaryButton("Cancel##entry-del", new Vector2(80, 24)))
+        if (SettingsRows.PrimaryButton(Strings.Common_Cancel, Theme.ButtonSize(Strings.Common_Cancel, 80, 24)))
             _confirmEntryDelete = false;
     }
 
@@ -401,8 +434,8 @@ public sealed class ArchiveWindow : Window
     {
         var cleaned = SanitizeForDisplay(entry.Body);
         if (!string.IsNullOrEmpty(cleaned)) return cleaned;
-        if (entry.Read) return "(empty)";
-        return "(unread - open letter in game to capture body)";
+        if (entry.Read) return Strings.Archive_BodyEmpty;
+        return Strings.Archive_BodyUnread;
     }
 
     private static string SanitizeForDisplay(string raw)
@@ -440,12 +473,13 @@ public sealed class ArchiveWindow : Window
     {
         var entries = Plugin.Instance.Archive.SnapshotEntries();
         var characterKey = Plugin.Instance.Archive.LoadedContentId.ToString("X");
-        if (_searchCacheFor == characterKey && _searchCacheEntryCount == entries.Count) return;
+        if (_searchCacheFor == characterKey && _searchCacheEntryCount == entries.Count && _searchCacheVersion == Loc.Version) return;
         _searchTextCache.Clear();
         foreach (var entry in entries)
             _searchTextCache[entry.Key] = BuildSearchableText(entry);
         _searchCacheFor = characterKey;
         _searchCacheEntryCount = entries.Count;
+        _searchCacheVersion = Loc.Version;
     }
 
     private static string BuildSearchableText(ArchiveEntry entry)
@@ -518,7 +552,7 @@ public sealed class ArchiveWindow : Window
         var entries = OrderedEntries();
         if (entries.Count == 0)
         {
-            Common.Chat.Result("no entries to export.");
+            Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_ExportNothing)));
             return;
         }
 
@@ -527,11 +561,11 @@ public sealed class ArchiveWindow : Window
         try
         {
             File.WriteAllText(path, markdown);
-            Common.Chat.Result($"exported {entries.Count} entries to {path}");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_Exported), entries.Count, path));
         }
         catch (Exception ex)
         {
-            Common.Chat.Warn($"export failed: {ex.Message}");
+            Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_ExportFailed), ex.Message));
         }
     }
 
@@ -539,18 +573,18 @@ public sealed class ArchiveWindow : Window
     {
         if (!Plugin.Instance.Archive.TryGetEntry(key, out var entry))
         {
-            Common.Chat.Warn("export failed: entry not found.");
+            Common.Chat.Warn(Loc.GameText(nameof(Strings.Chat_ExportNotFound)));
             return;
         }
         var markdown = Plugin.Instance.Archive.BuildSingleEntryMarkdown(entry, LookupItemName);
         try
         {
             File.WriteAllText(path, markdown);
-            Common.Chat.Result($"exported 1 entry to {path}");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_ExportedOne), path));
         }
         catch (Exception ex)
         {
-            Common.Chat.Warn($"export failed: {ex.Message}");
+            Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_ExportFailed), ex.Message));
         }
     }
 
@@ -558,18 +592,18 @@ public sealed class ArchiveWindow : Window
     {
         if (entries.Count == 0)
         {
-            Common.Chat.Result("no entries to export.");
+            Common.Chat.Result(Loc.GameText(nameof(Strings.Chat_ExportNothing)));
             return;
         }
-        var markdown = Plugin.Instance.Archive.BuildMarkdownExport(entries, $"selection ({entries.Count})", LookupItemName);
+        var markdown = Plugin.Instance.Archive.BuildMarkdownExport(entries, Loc.Format(nameof(Strings.Export_FilterSelection), entries.Count), LookupItemName);
         try
         {
             File.WriteAllText(path, markdown);
-            Common.Chat.Result($"exported {entries.Count} entries to {path}");
+            Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_Exported), entries.Count, path));
         }
         catch (Exception ex)
         {
-            Common.Chat.Warn($"export failed: {ex.Message}");
+            Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_ExportFailed), ex.Message));
         }
     }
 
@@ -593,10 +627,10 @@ public sealed class ArchiveWindow : Window
     {
         var parts = new List<string>();
         var category = CategoryOptions[_categoryIndex];
-        if (category.Value >= 0) parts.Add($"category={category.Label}");
+        if (category.Value >= 0) parts.Add(Loc.Format(nameof(Strings.Export_FilterCategory), Loc.Text(category.LabelKey)));
         var search = _searchFilter.Trim();
-        if (search.Length > 0) parts.Add($"search=\"{search}\"");
-        return string.Join(", ", parts);
+        if (search.Length > 0) parts.Add(Loc.Format(nameof(Strings.Export_FilterSearch), search));
+        return string.Join(Loc.Text(nameof(Strings.Common_ListSeparator)), parts);
     }
 
     private static string SanitizeFileNameComponent(string raw)
@@ -640,13 +674,52 @@ public sealed class ArchiveWindow : Window
         }
     }
 
-    private static string CategoryLabel(byte category) => category switch
+    private static float CategoryComboWidth()
     {
-        0 => "Friends",
-        1 => "Purchases & Rewards",
-        2 => "GM",
-        _ => $"Other ({category})",
-    };
+        var widest = 0f;
+        foreach (var (labelKey, _) in CategoryOptions)
+            widest = Math.Max(widest, ImGui.CalcTextSize(Loc.Text(labelKey)).X);
+        return Math.Max(180f, widest + ImGui.GetStyle().FramePadding.X * 2f + ImGui.GetFrameHeight());
+    }
+
+    private static bool BeginFields(string id, float labelWidth)
+    {
+        if (!ImGui.BeginTable(id, 2)) return false;
+        ImGui.TableSetupColumn("##label", ImGuiTableColumnFlags.WidthFixed, labelWidth);
+        ImGui.TableSetupColumn("##value", ImGuiTableColumnFlags.WidthStretch);
+        return true;
+    }
+
+    private static void DrawFieldRow(string label, string value)
+    {
+        ImGui.TableNextRow();
+        ImGui.TableNextColumn();
+        ImGui.TextUnformatted(label);
+        ImGui.TableNextColumn();
+        ImGui.TextUnformatted(value);
+    }
+
+    private string RangeText(uint min, uint max)
+    {
+        if (_range.Min != min || _range.Max != max || _range.Version != Loc.Version)
+            _range = (min, max, Loc.Version, Loc.Format(nameof(Strings.Archive_RangeValue), FormatDateShort(min), FormatDateShort(max)));
+        return _range.Text;
+    }
+
+    private string[] AttachmentLines(ArchiveEntry entry)
+    {
+        if (_attachments.Key == entry.Key && _attachments.Count == entry.Attachments.Count && _attachments.Version == Loc.Version)
+            return _attachments.Lines;
+        var lines = new string[entry.Attachments.Count];
+        for (var i = 0; i < lines.Length; i++)
+        {
+            var a = entry.Attachments[i];
+            var name = LookupItemName(a.ItemId);
+            lines[i] = a.Count > 1 ? Loc.Format(nameof(Strings.Archive_ItemCount), name, a.Count) : name;
+        }
+        _attachments = (entry.Key, entry.Attachments.Count, Loc.Version, lines);
+        return lines;
+    }
 
     private static string LookupItemName(uint itemId) => ItemNameResolver.Resolve(itemId);
 }

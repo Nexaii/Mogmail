@@ -7,6 +7,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using Mogmail.Models;
 using Mogmail.Services;
 using Mogmail.Diagnostics;
+using Mogmail.Localization;
 
 namespace Mogmail.Managers;
 
@@ -26,7 +27,7 @@ public sealed unsafe class ClaimQueueManager : IDisposable
 
     public RunState State { get; private set; } = RunState.Idle;
     public ClaimAction CurrentAction { get; private set; }
-    public string CurrentLabel { get; private set; } = "";
+    public RunLabel Label { get; private set; } = RunLabel.Empty;
     public int Processed { get; private set; }
     public int Skipped { get; private set; }
     public int Total { get; private set; }
@@ -75,40 +76,47 @@ public sealed unsafe class ClaimQueueManager : IDisposable
 
     public bool IsIdle => State == RunState.Idle;
 
-    public void StartTake(string actionLabel, IEnumerable<int> indices)
+    public void StartTake(string label, IEnumerable<int> indices) => StartTake(new RunLabel(label, Fixed: true), indices);
+
+    public void StartTake(RunLabel label, IEnumerable<int> indices)
     {
         if (State != RunState.Idle) return;
         CurrentAction = ClaimAction.Take;
-        CurrentLabel = actionLabel;
+        Label = label;
         _takeIndices.Clear();
         foreach (var i in indices) _takeIndices.Enqueue(i);
         Total = _takeIndices.Count;
         ResetRunState();
         _autoPopPending = Plugin.Config.AutoPopAfterTake;
-        Log.Info($"[Mogmail] {actionLabel} started. {Total} letters in batch.");
+        Log.Info($"[Mogmail] {label.Invariant()} started. {Total} letters in batch.");
     }
 
-    public void StartTakeAndDelete(string actionLabel, IEnumerable<int> indices)
+    public void StartTakeAndDelete(string label, IEnumerable<int> indices) => StartTakeAndDelete(new RunLabel(label, Fixed: true), indices);
+
+    public void StartTakeAndDelete(RunLabel label, IEnumerable<int> indices)
     {
         if (State != RunState.Idle) return;
-        StartTake(actionLabel, indices);
+        StartTake(label, indices);
         if (State != RunState.Running) return;
         _autoDeleteAfterTake = true;
-        Log.Info($"[Mogmail] {actionLabel}: auto-delete chain armed.");
+        Log.Info($"[Mogmail] {label.Invariant()}: auto-delete chain armed.");
     }
 
-    public void StartDelete(ClaimAction action, string actionLabel, Func<int, bool> predicate, int budget)
+    public void StartDelete(ClaimAction action, string label, Func<int, bool> predicate, int budget)
+        => StartDelete(action, new RunLabel(label, Fixed: true), predicate, budget);
+
+    public void StartDelete(ClaimAction action, RunLabel label, Func<int, bool> predicate, int budget)
     {
         if (State != RunState.Idle) return;
         if (action == ClaimAction.Take) return;
         CurrentAction = action;
-        CurrentLabel = actionLabel;
+        Label = label;
         _deletePredicate = predicate;
         _deleteBlacklist.Clear();
         _deleteBudget = budget;
         Total = budget;
         ResetRunState();
-        Log.Info($"[Mogmail] {actionLabel} started. {Total} letters in batch.");
+        Log.Info($"[Mogmail] {label.Invariant()} started. {Total} letters in batch.");
     }
 
     private void ResetRunState()
@@ -132,11 +140,13 @@ public sealed unsafe class ClaimQueueManager : IDisposable
         State = RunState.Running;
     }
 
-    public void Abort(string reason)
+    public void Abort(string reason) => Abort(new RunLabel(reason, Fixed: true));
+
+    public void Abort(RunLabel reason)
     {
         if (State == RunState.Idle) return;
-        Log.Info($"[Mogmail] {CurrentLabel} aborted: {reason}. processed={Processed} skipped={Skipped}");
-        Common.Chat.Warn($"aborted ({reason}). {Processed} done, {Skipped} skipped.");
+        Log.Info($"[Mogmail] {Label.Invariant()} aborted: {reason.Invariant()}. processed={Processed} skipped={Skipped}");
+        Common.Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_ClaimAborted), reason.GameText(), Processed, Skipped));
         _autoPopPending = false;
         FinishRun();
     }
@@ -158,7 +168,7 @@ public sealed unsafe class ClaimQueueManager : IDisposable
         catch (Exception ex)
         {
             try { Log.Error($"[Mogmail] ClaimQueue tick exception: {ex}"); } catch { }
-            try { Abort("tick exception"); } catch { State = RunState.Idle; }
+            try { Abort(new RunLabel(nameof(Strings.Reason_TickException))); } catch { State = RunState.Idle; }
         }
     }
 
@@ -168,7 +178,7 @@ public sealed unsafe class ClaimQueueManager : IDisposable
 
         if (!GatesValid(out var reason))
         {
-            Abort(reason);
+            Abort(new RunLabel(reason));
             return;
         }
 
@@ -393,18 +403,18 @@ public sealed unsafe class ClaimQueueManager : IDisposable
 
     private void CompleteRun()
     {
-        Log.Info($"[Mogmail] {CurrentLabel} done. processed={Processed} skipped={Skipped}");
-        Common.Chat.Result($"{CurrentLabel}: {Processed} done, {Skipped} skipped.");
+        Log.Info($"[Mogmail] {Label.Invariant()} done. processed={Processed} skipped={Skipped}");
+        Common.Chat.Result(Loc.GameFormat(nameof(Strings.Chat_RunDone), Label.GameText(), Processed, Skipped));
 
         var shouldChainDelete = CurrentAction == ClaimAction.Take
             && _autoDeleteAfterTake
             && _autoDeleteKeys.Count > 0;
         HashSet<(ulong, uint)>? chainKeys = null;
-        string? chainLabel = null;
+        RunLabel? chainLabel = null;
         if (shouldChainDelete)
         {
             chainKeys = [.._autoDeleteKeys];
-            chainLabel = $"{CurrentLabel} -> Delete (Taken)";
+            chainLabel = new RunLabel(nameof(Strings.Run_ThenDeleteTaken), Label);
         }
 
         var firePopNow = _autoPopPending && !shouldChainDelete;
@@ -416,7 +426,7 @@ public sealed unsafe class ClaimQueueManager : IDisposable
         else if (firePopNow) Plugin.Instance.PopQueue.Arm("after take");
     }
 
-    private void FireAutoDeleteChain(string label, HashSet<(ulong, uint)> keys)
+    private void FireAutoDeleteChain(RunLabel label, HashSet<(ulong, uint)> keys)
     {
         var mailbox = Plugin.Instance.Mailbox;
         bool Predicate(int i)
@@ -432,13 +442,13 @@ public sealed unsafe class ClaimQueueManager : IDisposable
     private bool GatesValid(out string reason)
     {
         reason = "";
-        if (!Plugin.ClientState.IsLoggedIn) { reason = "logged out"; return false; }
-        if (!Plugin.Instance.Mailbox.IsAvailable) { reason = "mailbox proxy unavailable"; return false; }
-        if (!Plugin.Instance.Mailbox.IsMailboxOpen) { reason = "mailbox closed"; return false; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = "zoning"; return false; }
-        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = "zoning"; return false; }
-        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = "cutscene"; return false; }
-        if (Environment.TickCount64 - _runStartMs > SessionTimeoutMs) { reason = "session timeout"; return false; }
+        if (!Plugin.ClientState.IsLoggedIn) { reason = nameof(Strings.Reason_LoggedOut); return false; }
+        if (!Plugin.Instance.Mailbox.IsAvailable) { reason = nameof(Strings.Reason_MailboxProxyUnavailable); return false; }
+        if (!Plugin.Instance.Mailbox.IsMailboxOpen) { reason = nameof(Strings.Reason_MailboxClosed); return false; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas]) { reason = nameof(Strings.Reason_Zoning); return false; }
+        if (Plugin.Condition[ConditionFlag.BetweenAreas51]) { reason = nameof(Strings.Reason_Zoning); return false; }
+        if (Plugin.Condition[ConditionFlag.OccupiedInCutSceneEvent]) { reason = nameof(Strings.Reason_Cutscene); return false; }
+        if (Environment.TickCount64 - _runStartMs > SessionTimeoutMs) { reason = nameof(Strings.Reason_SessionTimeout); return false; }
         return true;
     }
 

@@ -9,6 +9,7 @@ using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Mogmail.Models;
 using Mogmail.Diagnostics;
+using Mogmail.Localization;
 
 namespace Mogmail.Services;
 
@@ -124,7 +125,7 @@ public sealed unsafe class MailArchiveService : IDisposable
     public string CurrentCharacterLabel()
     {
         var lp = Plugin.ObjectTable.LocalPlayer;
-        if (lp == null) return "(unknown)";
+        if (lp == null) return Strings.Export_UnknownCharacter;
         var name = lp.Name.TextValue;
         var world = "";
         try { world = lp.HomeWorld.Value.Name.ExtractText(); } catch { }
@@ -134,33 +135,31 @@ public sealed unsafe class MailArchiveService : IDisposable
     public string BuildMarkdownExport(IReadOnlyList<ArchiveEntry> entries, string filterDescription, Func<uint, string> itemNameLookup)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# Mogmail Archive Export");
+        sb.Append("# ").AppendLine(Strings.Export_Title);
         sb.AppendLine();
-        sb.Append("- Character: ").AppendLine(CurrentCharacterLabel());
-        sb.Append("- Exported: ").Append(DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm")).AppendLine(" UTC");
-        sb.Append("- Entries: ").AppendLine(entries.Count.ToString());
-        sb.Append("- Filter: ").AppendLine(string.IsNullOrEmpty(filterDescription) ? "(none)" : filterDescription);
+        sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Export_Character, CurrentCharacterLabel()));
+        sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Export_Exported, $"{DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC"));
+        sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Export_Entries, entries.Count));
+        sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Export_Filter, string.IsNullOrEmpty(filterDescription) ? Strings.Export_FilterNone : filterDescription));
         sb.AppendLine();
         sb.AppendLine("---");
         sb.AppendLine();
 
         foreach (var entry in entries)
         {
-            sb.Append("## ").AppendLine(string.IsNullOrEmpty(entry.Sender) ? "(unknown sender)" : entry.Sender);
+            sb.Append("## ").AppendLine(string.IsNullOrEmpty(entry.Sender) ? Strings.Export_UnknownSender : entry.Sender);
             sb.AppendLine();
-            sb.Append("- Date: ").AppendLine(FormatTimestamp(entry.Timestamp));
-            sb.Append("- Category: ").AppendLine(CategoryLabel(entry.Category));
+            sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Archive_Date, FormatTimestamp(entry.Timestamp)));
+            sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Archive_Category, CategoryLabel(entry.Category)));
             if (entry.Gil > 0)
-                sb.Append("- Gil: ").AppendLine(entry.Gil.ToString("N0"));
+                sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_Field), Strings.Archive_Gil, entry.Gil.ToString("N0", Loc.FormatCulture)));
             if (entry.Attachments.Count > 0)
             {
-                sb.AppendLine("- Attachments:");
+                sb.Append("- ").AppendLine(Loc.Format(nameof(Strings.Export_FieldHeader), Strings.Archive_Attachments));
                 foreach (var a in entry.Attachments)
                 {
                     var name = itemNameLookup(a.ItemId);
-                    sb.Append("  - ").Append(name);
-                    if (a.Count > 1) sb.Append(" x ").Append(a.Count);
-                    sb.AppendLine();
+                    sb.Append("  - ").AppendLine(a.Count > 1 ? Loc.Format(nameof(Strings.Export_ItemCount), name, a.Count) : name);
                 }
             }
             sb.AppendLine();
@@ -168,7 +167,7 @@ public sealed unsafe class MailArchiveService : IDisposable
             var cleaned = SanitizeBodyForExport(entry.Body);
             if (string.IsNullOrEmpty(cleaned))
             {
-                sb.AppendLine(entry.Read ? "(empty)" : "(unread - body not captured)");
+                sb.AppendLine(entry.Read ? Strings.Archive_BodyEmpty : Strings.Export_BodyUnread);
             }
             else
             {
@@ -185,7 +184,7 @@ public sealed unsafe class MailArchiveService : IDisposable
     public string BuildSingleEntryMarkdown(ArchiveEntry entry, Func<uint, string> itemNameLookup)
     {
         var list = new List<ArchiveEntry> { entry };
-        return BuildMarkdownExport(list, "single entry", itemNameLookup);
+        return BuildMarkdownExport(list, Strings.Export_FilterSingle, itemNameLookup);
     }
 
     private static string SanitizeBodyForExport(string raw)
@@ -216,12 +215,12 @@ public sealed unsafe class MailArchiveService : IDisposable
         }
     }
 
-    private static string CategoryLabel(byte category) => category switch
+    internal static string CategoryLabel(byte category) => category switch
     {
-        0 => "Friends",
-        1 => "Purchases & Rewards",
-        2 => "GM",
-        _ => $"Other ({category})",
+        0 => Strings.Archive_CategoryFriends,
+        1 => Strings.Archive_CategoryPurchases,
+        2 => Strings.Archive_CategoryGM,
+        _ => Loc.Format(nameof(Strings.Archive_CategoryOther), category),
     };
 
     private void OnLogin() => EnsureLoaded();

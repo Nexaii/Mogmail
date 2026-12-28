@@ -42,6 +42,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public int LastSeenWhatsNewRevision { get; set; } = 0;
 
+    public string Language { get; set; } = "";
+
     public bool IsPopCategoryEnabled(PopCategory category)
     {
         var bit = 1UL << (int)category;
@@ -82,5 +84,7 @@ public sealed class Configuration : IPluginConfiguration
 
         EnableGiftEcho = false;
         EnableArchive = false;
+
+        Language = "";
     }
 }

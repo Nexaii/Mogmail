@@ -1,7 +1,9 @@
 using System;
+using System.Globalization;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using Mogmail.Localization;
 using Mogmail.Services;
 using Mogmail.UI.Helpers;
 
@@ -11,41 +13,35 @@ public sealed class PopTab : ISettingsTab
 {
     private static readonly PopCategory[] AllCategories = (PopCategory[])Enum.GetValues(typeof(PopCategory));
 
-    private static readonly PopCategory[] DisplayOrder = SortedByLabel();
-
-    private static PopCategory[] SortedByLabel()
+    private static readonly (string LabelKey, Func<bool> Get, Action<bool> Set)[] SensitiveToggles =
     {
-        var ordered = (PopCategory[])AllCategories.Clone();
-        Array.Sort(ordered, (a, b) => string.Compare(
-            ItemRegistryClassifier.CategoryLabel(a),
-            ItemRegistryClassifier.CategoryLabel(b),
-            StringComparison.OrdinalIgnoreCase));
-        return ordered;
-    }
-
-    private static readonly (string Label, Func<bool> Get, Action<bool> Set)[] SensitiveToggles =
-    {
-        ("Allow: Phial of Fantasia",            () => Plugin.Config.AllowFantasiaInPop,            v => Plugin.Config.AllowFantasiaInPop = v),
-        ("Allow: Main Scenario Progression",    () => Plugin.Config.AllowMsqProgressionInPop,      v => Plugin.Config.AllowMsqProgressionInPop = v),
-        ("Allow: One Hero's Journey",           () => Plugin.Config.AllowOneHerosJourneyInPop,     v => Plugin.Config.AllowOneHerosJourneyInPop = v),
-        ("Allow: One Retainer's Journey",       () => Plugin.Config.AllowOneRetainersJourneyInPop, v => Plugin.Config.AllowOneRetainersJourneyInPop = v),
+        (nameof(Strings.Pop_AllowFantasia),         () => Plugin.Config.AllowFantasiaInPop,            v => Plugin.Config.AllowFantasiaInPop = v),
+        (nameof(Strings.Pop_AllowMsq),              () => Plugin.Config.AllowMsqProgressionInPop,      v => Plugin.Config.AllowMsqProgressionInPop = v),
+        (nameof(Strings.Pop_AllowHerosJourney),     () => Plugin.Config.AllowOneHerosJourneyInPop,     v => Plugin.Config.AllowOneHerosJourneyInPop = v),
+        (nameof(Strings.Pop_AllowRetainersJourney), () => Plugin.Config.AllowOneRetainersJourneyInPop, v => Plugin.Config.AllowOneRetainersJourneyInPop = v),
     };
 
-    public string Name => "Pop";
+    private readonly Loc.Cached<int, int> _categoriesHeader = new();
+    private PopCategory[] _displayOrder = [];
+    private int _displayOrderVersion = -1;
+
+    public string Name => Strings.Settings_TabPop;
+
+    public string Id => "pop";
 
     public void Draw()
     {
         if (!ImGui.BeginChild("PopTabScroll", new Vector2(0, 0), true)) { ImGui.EndChild(); return; }
         try
         {
-            if (Theme.DrawSectionHeader("Auto Pop")) DrawAutoPopSection();
+            if (Theme.DrawSectionHeader(Strings.Pop_AutoPop, "autopop")) DrawAutoPopSection();
             ImGui.Spacing();
 
-            var enabledCount = CountEnabled();
-            if (Theme.DrawSectionHeader($"Pop Categories [{enabledCount} of {AllCategories.Length} enabled]##popcat")) DrawCategoriesSection();
+            var header = _categoriesHeader.Get(nameof(Strings.Pop_Categories), CountEnabled(), AllCategories.Length);
+            if (Theme.DrawSectionHeader(header, "popcat")) DrawCategoriesSection();
             ImGui.Spacing();
 
-            if (Theme.DrawSectionHeader("Sensitive items")) DrawSensitiveSection();
+            if (Theme.DrawSectionHeader(Strings.Pop_Sensitive, "sensitive")) DrawSensitiveSection();
         }
         finally
         {
@@ -56,22 +52,22 @@ public sealed class PopTab : ISettingsTab
     private static void DrawAutoPopSection()
     {
         var autoPop = Plugin.Config.AutoPopAfterTake;
-        if (SettingsRows.Checkbox("Enable Auto Pop items after use of Take.", ref autoPop))
+        if (SettingsRows.Checkbox(Strings.Pop_AutoPopAfterTake, ref autoPop))
         {
             Plugin.Config.AutoPopAfterTake = autoPop;
             Plugin.Config.Save();
         }
     }
 
-    private static void DrawCategoriesSection()
+    private void DrawCategoriesSection()
     {
-        if (SettingsRows.PrimaryButton("Enable all"))
+        if (SettingsRows.PrimaryButton(Strings.Pop_EnableAll))
         {
             Plugin.Config.PopCategoryMask = ulong.MaxValue;
             Plugin.Config.Save();
         }
         ImGui.SameLine();
-        if (SettingsRows.PrimaryButton("Disable all"))
+        if (SettingsRows.PrimaryButton(Strings.Pop_DisableAll))
         {
             Plugin.Config.PopCategoryMask = 0UL;
             Plugin.Config.Save();
@@ -83,7 +79,7 @@ public sealed class PopTab : ISettingsTab
 
     private static void DrawSensitiveSection()
     {
-        Theme.HelperText("Opt-in. One per Pop run.");
+        Theme.HelperText(Strings.Pop_SensitiveNote);
         ImGui.Spacing();
 
         var flags = ImGuiTableFlags.Borders
@@ -100,7 +96,7 @@ public sealed class PopTab : ISettingsTab
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
             var value = entry.Get();
-            if (ImGui.Checkbox($"{entry.Label}##sens_{i}", ref value))
+            if (ImGui.Checkbox($"{Loc.Text(entry.LabelKey)}##sens_{i}", ref value))
             {
                 entry.Set(value);
                 Plugin.Config.Save();
@@ -116,7 +112,21 @@ public sealed class PopTab : ISettingsTab
         return n;
     }
 
-    private static void DrawCategoryGrid()
+    private PopCategory[] DisplayOrder()
+    {
+        if (_displayOrderVersion == Loc.Version) return _displayOrder;
+        var compare = Strings.Culture!.CompareInfo;
+        var ordered = (PopCategory[])AllCategories.Clone();
+        Array.Sort(ordered, (a, b) => compare.Compare(
+            ItemRegistryClassifier.CategoryLabel(a),
+            ItemRegistryClassifier.CategoryLabel(b),
+            CompareOptions.IgnoreCase));
+        _displayOrder = ordered;
+        _displayOrderVersion = Loc.Version;
+        return ordered;
+    }
+
+    private void DrawCategoryGrid()
     {
         var flags = ImGuiTableFlags.Borders
                   | ImGuiTableFlags.RowBg
@@ -127,12 +137,11 @@ public sealed class PopTab : ISettingsTab
         using var table = ImRaii.Table("MogmailPopCategoryGrid", 2, flags);
         if (!table) return;
 
-        foreach (var category in DisplayOrder)
+        foreach (var category in DisplayOrder())
         {
             ImGui.TableNextColumn();
             var enabled = Plugin.Config.IsPopCategoryEnabled(category);
-            var label = ItemRegistryClassifier.CategoryLabel(category);
-            if (ImGui.Checkbox(label + $"##cat_{(int)category}", ref enabled))
+            if (ImGui.Checkbox($"{ItemRegistryClassifier.CategoryLabel(category)}##cat_{(int)category}", ref enabled))
             {
                 Plugin.Config.SetPopCategoryEnabled(category, enabled);
                 Plugin.Config.Save();
@@ -142,7 +151,7 @@ public sealed class PopTab : ISettingsTab
             if (tooltip.Length == 0) continue;
             ImGui.SameLine(0f, ImGui.GetStyle().ItemInnerSpacing.X);
             ImGui.TextDisabled("(?)");
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
+            if (ImGui.IsItemHovered()) Theme.ShowTooltip(tooltip);
         }
     }
 }

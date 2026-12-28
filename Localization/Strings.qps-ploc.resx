@@ -1,0 +1,933 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_TabGeneral" xml:space="preserve">
+    <value>[Générâl ···]</value>
+    <comment>en:c910d474</comment>
+  </data>
+  <data name="Settings_TabPop" xml:space="preserve">
+    <value>[Pôp ··]</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Settings_SupportTooltip" xml:space="preserve">
+    <value>[Süppôrt Plügîn ······]</value>
+    <comment>en:21410158</comment>
+  </data>
+  <data name="Settings_ReportTooltip" xml:space="preserve">
+    <value>[Répôrt ân îßßüé ······]</value>
+    <comment>en:635ae219</comment>
+  </data>
+  <data name="Settings_InfoTooltip" xml:space="preserve">
+    <value>[Çhângélôg, lôgß, ând çrédîtß ···········]</value>
+    <comment>en:b9a2b156</comment>
+  </data>
+  <data name="General_Deletion" xml:space="preserve">
+    <value>[Délétîôn ···]</value>
+    <comment>en:3f1e41fa</comment>
+  </data>
+  <data name="General_ConfirmBeforeDelete" xml:space="preserve">
+    <value>[Çônfîrm béfôré délété ········]</value>
+    <comment>en:e50478c6</comment>
+  </data>
+  <data name="General_ConfirmBeforeDeleteHelp" xml:space="preserve">
+    <value>[Shôw â çônfîrm dîâlôg béfôré bülk délété ând Tâké + Délété. ························]</value>
+    <comment>en:ce9776be</comment>
+  </data>
+  <data name="General_IncludeGM" xml:space="preserve">
+    <value>[Înçlüdé GM léttérß ·······]</value>
+    <comment>en:52df3804</comment>
+  </data>
+  <data name="General_Notifications" xml:space="preserve">
+    <value>[Nôtîfîçâtîônß ·····]</value>
+    <comment>en:78801183</comment>
+  </data>
+  <data name="General_GiftEcho" xml:space="preserve">
+    <value>[Éçhô gîft ßéndér'ß nâmé tô çhât ············]</value>
+    <comment>en:9f9ba17a</comment>
+  </data>
+  <data name="General_GiftEchoHelp" xml:space="preserve">
+    <value>[Whén ÿôü çlâîm âttâçhméntß frôm â gîft léttér, prînt thé ôrîgînâl gîft ßéndér ând thé îtémß tô lôçâl éçhô çhât. ············································]</value>
+    <comment>en:8641ac70</comment>
+  </data>
+  <data name="General_Archive" xml:space="preserve">
+    <value>[Ârçhîvé ···]</value>
+    <comment>en:66f4804e</comment>
+  </data>
+  <data name="General_EnableArchive" xml:space="preserve">
+    <value>[Énâblé ârçhîvé ······]</value>
+    <comment>en:d456215c</comment>
+  </data>
+  <data name="General_EnableArchiveHelp" xml:space="preserve">
+    <value>[Réçôrd réçéîvéd léttérß (héâdér, âttâçhméntß, gîl, füll bôdÿ whén réâd) pér çhârâçtér. Lôçâl fîléß ônlÿ. ··········································]</value>
+    <comment>en:aee18636</comment>
+  </data>
+  <data name="General_OpenArchive" xml:space="preserve">
+    <value>[Öpén Ârçhîvé ·····]</value>
+    <comment>en:907929fc</comment>
+  </data>
+  <data name="General_OpenArchiveHelp" xml:space="preserve">
+    <value>[Öpén thé ârçhîvé vîéwér wîndôw. ············]</value>
+    <comment>en:8bdf45d3</comment>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>[Lângüâgé ···]</value>
+    <comment>en:a4fe6526</comment>
+  </data>
+  <data name="General_LanguageAutomatic" xml:space="preserve">
+    <value>[Âütômâtîç [{0}] ·····]</value>
+    <comment>en:12d5ff57</comment>
+  </data>
+  <data name="General_LanguageHelp" xml:space="preserve">
+    <value>[Fôllôwß Dâlâmüd'ß lângüâgé whén Môgmâîl hâß ît, ôthérwîßé Énglîßh. ··························]</value>
+    <comment>en:cd34109d</comment>
+  </data>
+  <data name="General_GlyphNote" xml:space="preserve">
+    <value>[Dâlâmüd'ß fônt îß mîßßîng théßé çhârâçtérß. Sét Dâlâmüd'ß lângüâgé tô {0} în /xlßéttîngß, thén Sâvé. ·······································]</value>
+    <comment>en:b6b104b1</comment>
+  </data>
+  <data name="General_Reset" xml:space="preserve">
+    <value>[Réßét tô défâültß ·······]</value>
+    <comment>en:e240e635</comment>
+  </data>
+  <data name="General_ResetHelp" xml:space="preserve">
+    <value>[Réßét évérÿ Môgmâîl ßéttîng tô îtß înßtâll défâült. ····················]</value>
+    <comment>en:64b23d87</comment>
+  </data>
+  <data name="General_ResetQuestion" xml:space="preserve">
+    <value>[Réßét âll Môgmâîl ßéttîngß tô défâültß? ················]</value>
+    <comment>en:b3f6c0e4</comment>
+  </data>
+  <data name="General_ResetYes" xml:space="preserve">
+    <value>[Yéß, réßét ····]</value>
+    <comment>en:4bb21d8b</comment>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>[Çânçél ··]</value>
+    <comment>en:19766ed6</comment>
+  </data>
+  <data name="Pop_AutoPop" xml:space="preserve">
+    <value>[Âütô Pôp ···]</value>
+    <comment>en:2f3ba6b1</comment>
+  </data>
+  <data name="Pop_AutoPopAfterTake" xml:space="preserve">
+    <value>[Énâblé Âütô Pôp îtémß âftér üßé ôf Tâké. ················]</value>
+    <comment>en:30971aa8</comment>
+  </data>
+  <data name="Pop_Categories" xml:space="preserve">
+    <value>[Pôp Çâtégôrîéß [{0} ôf {1} énâbléd] ············]</value>
+    <comment>en:6c4b80c2</comment>
+  </data>
+  <data name="Pop_EnableAll" xml:space="preserve">
+    <value>[Énâblé âll ····]</value>
+    <comment>en:06f08e7c</comment>
+  </data>
+  <data name="Pop_DisableAll" xml:space="preserve">
+    <value>[Dîßâblé âll ····]</value>
+    <comment>en:6cb2279d</comment>
+  </data>
+  <data name="Pop_Sensitive" xml:space="preserve">
+    <value>[Sénßîtîvé îtémß ······]</value>
+    <comment>en:9544b2e5</comment>
+  </data>
+  <data name="Pop_SensitiveNote" xml:space="preserve">
+    <value>[Öpt-în. Öné pér Pôp rün. ··········]</value>
+    <comment>en:bf8c8053</comment>
+  </data>
+  <data name="Pop_AllowFantasia" xml:space="preserve">
+    <value>[Âllôw: Phîâl ôf Fântâßîâ ··········]</value>
+    <comment>en:e7bf8876</comment>
+  </data>
+  <data name="Pop_AllowMsq" xml:space="preserve">
+    <value>[Âllôw: Mâîn Sçénârîô Prôgréßßîôn ·············]</value>
+    <comment>en:3941fe43</comment>
+  </data>
+  <data name="Pop_AllowHerosJourney" xml:space="preserve">
+    <value>[Âllôw: Öné Hérô'ß Jôürnéÿ ··········]</value>
+    <comment>en:dfa728cb</comment>
+  </data>
+  <data name="Pop_AllowRetainersJourney" xml:space="preserve">
+    <value>[Âllôw: Öné Rétâînér'ß Jôürnéÿ ············]</value>
+    <comment>en:ad6a9d01</comment>
+  </data>
+  <data name="Category_Minion" xml:space="preserve">
+    <value>[Mînîônß ···]</value>
+    <comment>en:97948dfa</comment>
+  </data>
+  <data name="Category_Barding" xml:space="preserve">
+    <value>[Bârdîngß ···]</value>
+    <comment>en:4278672e</comment>
+  </data>
+  <data name="Category_Mount" xml:space="preserve">
+    <value>[Môüntß ··]</value>
+    <comment>en:0df9565a</comment>
+  </data>
+  <data name="Category_SecretRecipeBook" xml:space="preserve">
+    <value>[Mâßtér Réçîpé Bôôkß ········]</value>
+    <comment>en:31e3d015</comment>
+  </data>
+  <data name="Category_UnlockLink" xml:space="preserve">
+    <value>[Ünlôçk Îtémß ·····]</value>
+    <comment>en:0fbd0659</comment>
+  </data>
+  <data name="Category_UnlockLinkHelp" xml:space="preserve">
+    <value>[Émôtéß, hâîrßtÿléß, ând rîdîng mâpß. ··············]</value>
+    <comment>en:6fda994f</comment>
+  </data>
+  <data name="Category_TripleTriadCard" xml:space="preserve">
+    <value>[Trîplé Trîâd Çârdß ·······]</value>
+    <comment>en:155ccd14</comment>
+  </data>
+  <data name="Category_FolkloreTome" xml:space="preserve">
+    <value>[Fôlklôré Tôméß ······]</value>
+    <comment>en:8ff264c5</comment>
+  </data>
+  <data name="Category_FieldNotes" xml:space="preserve">
+    <value>[Bôzjân Fîéld Nôtéß ·······]</value>
+    <comment>en:27c0b63f</comment>
+  </data>
+  <data name="Category_Ornament" xml:space="preserve">
+    <value>[Fâßhîôn Âççéßßôrîéß ········]</value>
+    <comment>en:db13e66c</comment>
+  </data>
+  <data name="Category_OrchestrionRoll" xml:space="preserve">
+    <value>[Örçhéßtrîôn Rôllß ·······]</value>
+    <comment>en:956765e1</comment>
+  </data>
+  <data name="Category_FramersKit" xml:space="preserve">
+    <value>[Frâmér'ß Kîtß ·····]</value>
+    <comment>en:f42e489c</comment>
+  </data>
+  <data name="Category_Glasses" xml:space="preserve">
+    <value>[Glâßßéß ···]</value>
+    <comment>en:eb25ede2</comment>
+  </data>
+  <data name="Category_CompanySealVouchers" xml:space="preserve">
+    <value>[Çômpânÿ Séâl Vôüçhérß ········]</value>
+    <comment>en:21fe2cf8</comment>
+  </data>
+  <data name="Category_OccultRecords" xml:space="preserve">
+    <value>[Öççült Réçôrdß ······]</value>
+    <comment>en:cce2766c</comment>
+  </data>
+  <data name="Category_SoulShards" xml:space="preserve">
+    <value>[Phântôm Sôül Shârdß ········]</value>
+    <comment>en:e431c666</comment>
+  </data>
+  <data name="Category_Gifts" xml:space="preserve">
+    <value>[Gîftß ··]</value>
+    <comment>en:67a025d8</comment>
+  </data>
+  <data name="Category_GiftsHelp" xml:space="preserve">
+    <value>[Wrâppéd Gîft. ·····]</value>
+    <comment>en:a39a4e5a</comment>
+  </data>
+  <data name="Toolbar_Take" xml:space="preserve">
+    <value>[Tâké ··]</value>
+    <comment>en:8b862ba4</comment>
+  </data>
+  <data name="Toolbar_TakeHelp" xml:space="preserve">
+    <value>[Léft-çlîçk: Çlâîm âttâçhméntß.
+Rîght-çlîçk: Çlâîm thén délété. ·························]</value>
+    <comment>en:e3c31bf3</comment>
+  </data>
+  <data name="Toolbar_ReadAll" xml:space="preserve">
+    <value>[Réâd Âll ···]</value>
+    <comment>en:2a17fe58</comment>
+  </data>
+  <data name="Toolbar_ReadAllHelp" xml:space="preserve">
+    <value>[Léft-çlîçk: Mârk âll âß réâd.
+Rîght-çlîçk: Mârk âll âß réâd thén délété. ·····························]</value>
+    <comment>en:6699827c</comment>
+  </data>
+  <data name="Toolbar_Delete" xml:space="preserve">
+    <value>[Délété ··]</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Toolbar_DeleteHelp" xml:space="preserve">
+    <value>[Délété léttérß în thé ßçôpé ÿôü pîçk. Wîth Çônfîrm béfôré délété ôff, ît üßéß ÿôür lâßt pîçk. ·····································]</value>
+    <comment>en:5b5a5e22</comment>
+  </data>
+  <data name="Toolbar_Pop" xml:space="preserve">
+    <value>[Pôp ··]</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Toolbar_PopHelp" xml:space="preserve">
+    <value>[Pôp îtémß nôw. Âlßô: /môgmâîl pôp ·············]</value>
+    <comment>en:aab4bb51</comment>
+  </data>
+  <data name="Toolbar_AutoPopOn" xml:space="preserve">
+    <value>[Âütô Pôp: Ön ·····]</value>
+    <comment>en:8170bd1e</comment>
+  </data>
+  <data name="Toolbar_AutoPopOff" xml:space="preserve">
+    <value>[Âütô Pôp: Öff ·····]</value>
+    <comment>en:7e3fa60c</comment>
+  </data>
+  <data name="Toolbar_AutoPopHelp" xml:space="preserve">
+    <value>[Âütômâtîçâllÿ pôp îtémß âftér Tâké. ··············]</value>
+    <comment>en:bf31480c</comment>
+  </data>
+  <data name="Toolbar_Side" xml:space="preserve">
+    <value>[Sîdé ··]</value>
+    <comment>en:630ef00b</comment>
+  </data>
+  <data name="Toolbar_SideHelp" xml:space="preserve">
+    <value>[Tôgglé tôôlbâr ßîdé. ········]</value>
+    <comment>en:ff0b4914</comment>
+  </data>
+  <data name="Toolbar_Settings" xml:space="preserve">
+    <value>[Séttîngß ···]</value>
+    <comment>en:74a883a0</comment>
+  </data>
+  <data name="Toolbar_SettingsHelp" xml:space="preserve">
+    <value>[Öpén ßéttîngß. ······]</value>
+    <comment>en:e554ca32</comment>
+  </data>
+  <data name="Run_TakeAttachments" xml:space="preserve">
+    <value>[Tâké Âttâçhmént(ß) ·······]</value>
+    <comment>en:f590401b</comment>
+  </data>
+  <data name="Run_TakeAndDelete" xml:space="preserve">
+    <value>[Tâké + Délété ·····]</value>
+    <comment>en:09efd208</comment>
+  </data>
+  <data name="Run_ReadAll" xml:space="preserve">
+    <value>[Réâd Âll ···]</value>
+    <comment>en:2a17fe58</comment>
+  </data>
+  <data name="Run_ReadAllAndDelete" xml:space="preserve">
+    <value>[Réâd Âll + Délété ·······]</value>
+    <comment>en:6e02d913</comment>
+  </data>
+  <data name="Run_Delete" xml:space="preserve">
+    <value>[Délété ··]</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Run_DeleteEmpty" xml:space="preserve">
+    <value>[Délété (Émptÿ) ······]</value>
+    <comment>en:d356e0b5</comment>
+  </data>
+  <data name="Run_DeleteReadEmpty" xml:space="preserve">
+    <value>[Délété (Réâd &amp; Émptÿ) ········]</value>
+    <comment>en:bda66b4e</comment>
+  </data>
+  <data name="Run_DeleteSystem" xml:space="preserve">
+    <value>[Délété (Sÿßtém) ······]</value>
+    <comment>en:a75e6100</comment>
+  </data>
+  <data name="Run_DeleteAll" xml:space="preserve">
+    <value>[Délété (Âll) ·····]</value>
+    <comment>en:e719044e</comment>
+  </data>
+  <data name="Run_ThenDeleteTaken" xml:space="preserve">
+    <value>[{0} -&gt; Délété (Tâkén) ·······]</value>
+    <comment>en:3fc312c6</comment>
+  </data>
+  <data name="Run_ThenDeleteReadEmpty" xml:space="preserve">
+    <value>[{0} -&gt; Délété (Réâd &amp; Émptÿ) ··········]</value>
+    <comment>en:a11af4a3</comment>
+  </data>
+  <data name="Confirm_DeleteTitle" xml:space="preserve">
+    <value>[Délété ··]</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Confirm_ChooseScope" xml:space="preserve">
+    <value>[Çhôôßé ßçôpé: ·····]</value>
+    <comment>en:cf9d41aa</comment>
+  </data>
+  <data name="Confirm_ScopeEmpty" xml:space="preserve">
+    <value>[Émptÿ (nô âttâçhméntß) ·········]</value>
+    <comment>en:21c351df</comment>
+  </data>
+  <data name="Confirm_ScopeReadEmpty" xml:space="preserve">
+    <value>[Réâd ând Émptÿ ······]</value>
+    <comment>en:6ca6f059</comment>
+  </data>
+  <data name="Confirm_ScopeSystem" xml:space="preserve">
+    <value>[Sÿßtém (pürçhâßéß, réwârdß) ···········]</value>
+    <comment>en:ddc1ba9f</comment>
+  </data>
+  <data name="Confirm_ScopeAll" xml:space="preserve">
+    <value>[Âll léttérß ····]</value>
+    <comment>en:c8012594</comment>
+  </data>
+  <data name="Confirm_WillDelete" xml:space="preserve">
+    <value>[{0} léttérß wîll bé délétéd. ··········]</value>
+    <comment>en:f2526da9</comment>
+  </data>
+  <data name="Confirm_Senders" xml:space="preserve">
+    <value>[Séndérß: ···]</value>
+    <comment>en:624a656e</comment>
+  </data>
+  <data name="Confirm_MoreSenders" xml:space="preserve">
+    <value>[ând {0} môré. ····]</value>
+    <comment>en:d5d45543</comment>
+  </data>
+  <data name="Confirm_SkippedAttachments" xml:space="preserve">
+    <value>[{0} léttérß hâvé ünçlâîméd âttâçhméntß ând wîll bé ßkîppéd. Üßé Tâké Âttâçhmént(ß) fîrßt. ··································]</value>
+    <comment>en:cb4bca00</comment>
+  </data>
+  <data name="Confirm_GmProtected" xml:space="preserve">
+    <value>[{0} GM léttérß âré prôtéçtéd ând wîll bé képt. ·················]</value>
+    <comment>en:bdf24088</comment>
+  </data>
+  <data name="Confirm_Delete" xml:space="preserve">
+    <value>[Délété ··]</value>
+    <comment>en:e2d0a549</comment>
+  </data>
+  <data name="Common_DontAskAgain" xml:space="preserve">
+    <value>[Dôn't âßk âgâîn ······]</value>
+    <comment>en:1a6eb57d</comment>
+  </data>
+  <data name="Common_DontAskAgainHelp" xml:space="preserve">
+    <value>[Ré-énâblé în Séttîngß &gt; Çônfîrm béfôré délété. ··················]</value>
+    <comment>en:627dd82b</comment>
+  </data>
+  <data name="TakeDelete_Title" xml:space="preserve">
+    <value>[Tâké + Délété ·····]</value>
+    <comment>en:09efd208</comment>
+  </data>
+  <data name="TakeDelete_Question" xml:space="preserve">
+    <value>[Çlâîm âttâçhméntß frôm {0} léttér(ß) ând thén délété thém? ······················]</value>
+    <comment>en:7692622d</comment>
+  </data>
+  <data name="TakeDelete_Confirm" xml:space="preserve">
+    <value>[Çônfîrm ···]</value>
+    <comment>en:eebdd24a</comment>
+  </data>
+  <data name="SensitivePop_Title" xml:space="preserve">
+    <value>[Sénßîtîvé Pôp ·····]</value>
+    <comment>en:8572e7bb</comment>
+  </data>
+  <data name="SensitivePop_Detected" xml:space="preserve">
+    <value>[{0} ßénßîtîvé îtém(ß) détéçtéd în învéntôrÿ: ················]</value>
+    <comment>en:5450f639</comment>
+  </data>
+  <data name="SensitivePop_Warning" xml:space="preserve">
+    <value>[Pôp wîll üßé ât môßt 1 ôf théßé pér ßéßßîôn. Théßé çhângéß âré îrrévérßîblé. Çôntînüé? ··································]</value>
+    <comment>en:38ebaac3</comment>
+  </data>
+  <data name="SensitivePop_NoHint" xml:space="preserve">
+    <value>[Pîçk Nô tô rün thé pôp wîthôüt üßîng ânÿ ßénßîtîvé îtém. ······················]</value>
+    <comment>en:eb0fe852</comment>
+  </data>
+  <data name="SensitivePop_No" xml:space="preserve">
+    <value>[Nô ··]</value>
+    <comment>en:1ea442a1</comment>
+  </data>
+  <data name="SensitivePop_Yes" xml:space="preserve">
+    <value>[Yéß, âllôw üp tô 1 ·······]</value>
+    <comment>en:43b3d749</comment>
+  </data>
+  <data name="Overlay_PopArmed" xml:space="preserve">
+    <value>[Pôp ârméd ····]</value>
+    <comment>en:4b33eb00</comment>
+  </data>
+  <data name="Overlay_Pop" xml:space="preserve">
+    <value>[Pôp ··]</value>
+    <comment>en:4d616d53</comment>
+  </data>
+  <data name="Overlay_PopProgress" xml:space="preserve">
+    <value>[Pôp {0}/{1} ··]</value>
+    <comment>en:52560e20</comment>
+  </data>
+  <data name="Overlay_Stop" xml:space="preserve">
+    <value>[Stôp ··]</value>
+    <comment>en:cae7d57b</comment>
+  </data>
+  <data name="Chat_RunDone" xml:space="preserve">
+    <value>[{0}: {1} dôné, {2} ßkîppéd. ·······]</value>
+    <comment>en:a7efb0a5</comment>
+  </data>
+  <data name="Chat_ClaimAborted" xml:space="preserve">
+    <value>[âbôrtéd ({0}). {1} dôné, {2} ßkîppéd. ···········]</value>
+    <comment>en:c0741aa8</comment>
+  </data>
+  <data name="Chat_ReadAllDone" xml:space="preserve">
+    <value>[{0}: {1} réâd, {2} ßkîppéd. ·······]</value>
+    <comment>en:78aa1264</comment>
+  </data>
+  <data name="Chat_ReadAllAborted" xml:space="preserve">
+    <value>[{0} âbôrtéd ({1}). {2} dôné, {3} ßkîppéd. ············]</value>
+    <comment>en:4b5c6932</comment>
+  </data>
+  <data name="Chat_NoReadEmpty" xml:space="preserve">
+    <value>[{0}: nô réâd &amp; émptÿ léttérß. ··········]</value>
+    <comment>en:4b3970f2</comment>
+  </data>
+  <data name="Chat_ReadAllUnavailable" xml:space="preserve">
+    <value>[Réâd Âll: RéqüéßtLéttérDétâîl ünâvâîlâblé, mârk-réâd dîßâbléd. ·························]</value>
+    <comment>en:e4e1ae9a</comment>
+  </data>
+  <data name="Chat_ReadAllNothing" xml:space="preserve">
+    <value>[Réâd Âll: nôthîng tô mârk. ··········]</value>
+    <comment>en:b4e6dba8</comment>
+  </data>
+  <data name="Chat_ArchiveDisabled" xml:space="preserve">
+    <value>[ârçhîvé îß dîßâbléd. Énâblé ît în Séttîngß &gt; Générâl &gt; Ârçhîvé. ·························]</value>
+    <comment>en:f68446e4</comment>
+  </data>
+  <data name="Chat_UnknownSubcommand" xml:space="preserve">
+    <value>[ünknôwn ßübçômmând "{0}". Trÿ: pôp, ßtôp, ârçhîvé. ···················]</value>
+    <comment>en:00c048f8</comment>
+  </data>
+  <data name="Chat_PopRunning" xml:space="preserve">
+    <value>[pôp âlréâdÿ rünnîng. ········]</value>
+    <comment>en:70c56e9c</comment>
+  </data>
+  <data name="Chat_PopNeedsLogin" xml:space="preserve">
+    <value>[pôp réqüîréß lôgîn. ········]</value>
+    <comment>en:2826b3f1</comment>
+  </data>
+  <data name="Chat_PopNoItems" xml:space="preserve">
+    <value>[pôp: nô régîßtrâblé îtémß fôünd în învéntôrÿ. ··················]</value>
+    <comment>en:b0bc17b2</comment>
+  </data>
+  <data name="Chat_PopAllUnlocked" xml:space="preserve">
+    <value>[pôp: âll {0} régîßtrâblé îtémß âré âlréâdÿ ünlôçkéd. ····················]</value>
+    <comment>en:4da9a5d3</comment>
+  </data>
+  <data name="Chat_PopAllDisabled" xml:space="preserve">
+    <value>[pôp: âll {0} régîßtrâblé îtémß âré în dîßâbléd çâtégôrîéß. ······················]</value>
+    <comment>en:b5b124b0</comment>
+  </data>
+  <data name="Chat_PopSkippedBoth" xml:space="preserve">
+    <value>[pôp: {0} âlréâdÿ ünlôçkéd, {1} în dîßâbléd çâtégôrîéß. ···················]</value>
+    <comment>en:5deb86cf</comment>
+  </data>
+  <data name="Chat_PopStarted" xml:space="preserve">
+    <value>[pôp ßtârtéd. {0} îtémß. ········]</value>
+    <comment>en:5b3651c2</comment>
+  </data>
+  <data name="Chat_PopAborted" xml:space="preserve">
+    <value>[pôp âbôrtéd ({0}). {1} dôné, {2} ßkîppéd. ·············]</value>
+    <comment>en:ee08fdf2</comment>
+  </data>
+  <data name="Chat_PopDone" xml:space="preserve">
+    <value>[pôp: {0} dôné, {1} ßkîppéd. ········]</value>
+    <comment>en:4ad84fa7</comment>
+  </data>
+  <data name="Chat_NoAttachments" xml:space="preserve">
+    <value>[nô léttérß wîth âttâçhméntß tô çlâîm. ···············]</value>
+    <comment>en:ae266187</comment>
+  </data>
+  <data name="Chat_NoMatchingLetters" xml:space="preserve">
+    <value>[{0}: nô mâtçhîng léttérß. ·········]</value>
+    <comment>en:cf63d030</comment>
+  </data>
+  <data name="Chat_GiftEcho" xml:space="preserve">
+    <value>[Gîft frôm {0}: {1} ·····]</value>
+    <comment>en:0276eb33</comment>
+  </data>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>[,  ··]</value>
+    <comment>en:0a07f659</comment>
+  </data>
+  <data name="Chat_ItemCount" xml:space="preserve">
+    <value>[{0} x{1} ··]</value>
+    <comment>en:01c87b98</comment>
+  </data>
+  <data name="Chat_Gil" xml:space="preserve">
+    <value>[{0:N0} gîl ··]</value>
+    <comment>en:2ad4bfde</comment>
+  </data>
+  <data name="Command_Help" xml:space="preserve">
+    <value>[Öpén ßéttîngß. Sübçômmândß: pôp (üßé învéntôrÿ îtémß), ßtôp (âbôrt rünß), ârçhîvé (ôpén ârçhîvé vîéwér). ··········································]</value>
+    <comment>en:9aeebbdb</comment>
+  </data>
+  <data name="Reason_LoggedOut" xml:space="preserve">
+    <value>[lôggéd ôüt ····]</value>
+    <comment>en:8ee5b1ab</comment>
+  </data>
+  <data name="Reason_MailboxProxyUnavailable" xml:space="preserve">
+    <value>[mâîlbôx prôxÿ ünâvâîlâblé ··········]</value>
+    <comment>en:5511197b</comment>
+  </data>
+  <data name="Reason_MailboxClosed" xml:space="preserve">
+    <value>[mâîlbôx çlôßéd ······]</value>
+    <comment>en:556f18e5</comment>
+  </data>
+  <data name="Reason_Zoning" xml:space="preserve">
+    <value>[zônîng ··]</value>
+    <comment>en:c5673d0d</comment>
+  </data>
+  <data name="Reason_Cutscene" xml:space="preserve">
+    <value>[çütßçéné ···]</value>
+    <comment>en:d6b30a45</comment>
+  </data>
+  <data name="Reason_SessionTimeout" xml:space="preserve">
+    <value>[ßéßßîôn tîméôüt ······]</value>
+    <comment>en:4555aa01</comment>
+  </data>
+  <data name="Reason_InCombat" xml:space="preserve">
+    <value>[în çômbât ····]</value>
+    <comment>en:86bdd227</comment>
+  </data>
+  <data name="Reason_Unconscious" xml:space="preserve">
+    <value>[ünçônßçîôüß ····]</value>
+    <comment>en:30bc67a7</comment>
+  </data>
+  <data name="Reason_Trading" xml:space="preserve">
+    <value>[trâdîng ···]</value>
+    <comment>en:0035e3be</comment>
+  </data>
+  <data name="Reason_Mounted" xml:space="preserve">
+    <value>[môüntéd ···]</value>
+    <comment>en:6704cfb8</comment>
+  </data>
+  <data name="Reason_Mounting" xml:space="preserve">
+    <value>[môüntîng ···]</value>
+    <comment>en:81ec4cbe</comment>
+  </data>
+  <data name="Reason_NoLocalPlayer" xml:space="preserve">
+    <value>[nô lôçâl plâÿér ······]</value>
+    <comment>en:2a21711e</comment>
+  </data>
+  <data name="Reason_Dead" xml:space="preserve">
+    <value>[déâd ··]</value>
+    <comment>en:28a3a5e8</comment>
+  </data>
+  <data name="Reason_UserCommand" xml:space="preserve">
+    <value>[üßér çômmând ·····]</value>
+    <comment>en:e3d75986</comment>
+  </data>
+  <data name="Reason_UserCancelled" xml:space="preserve">
+    <value>[üßér çânçélléd ······]</value>
+    <comment>en:5dd143e0</comment>
+  </data>
+  <data name="Reason_TickException" xml:space="preserve">
+    <value>[tîçk éxçéptîôn ······]</value>
+    <comment>en:b7959a8a</comment>
+  </data>
+  <data name="Reason_ActionManagerUnavailable" xml:space="preserve">
+    <value>[âçtîôn mânâgér ünâvâîlâblé ··········]</value>
+    <comment>en:daf55321</comment>
+  </data>
+  <data name="Reason_BagsFull" xml:space="preserve">
+    <value>[bâgß füll ····]</value>
+    <comment>en:ea8ae7df</comment>
+  </data>
+  <data name="Reason_ConsecutiveSkips" xml:space="preserve">
+    <value>[{0} çônßéçütîvé ßkîpß ·······]</value>
+    <comment>en:e0238cb1</comment>
+  </data>
+  <data name="Archive_Title" xml:space="preserve">
+    <value>[Môgmâîl Ârçhîvé ······]</value>
+    <comment>en:26160768</comment>
+  </data>
+  <data name="Archive_Footer" xml:space="preserve">
+    <value>[Stôréd léttérß: {0:N0} ······]</value>
+    <comment>en:1352bf2c</comment>
+  </data>
+  <data name="Archive_FooterSelected" xml:space="preserve">
+    <value>[Stôréd léttérß: {0:N0}  |  Séléçtéd: {1:N0} ············]</value>
+    <comment>en:3e2d7fc5</comment>
+  </data>
+  <data name="Archive_ExportAll" xml:space="preserve">
+    <value>[Éxpôrt Âll ····]</value>
+    <comment>en:9433c1e5</comment>
+  </data>
+  <data name="Archive_ExportAllHelp" xml:space="preserve">
+    <value>[Sâvé thé çürréntlÿ fîltéréd vîéw tô â .md fîlé. ···················]</value>
+    <comment>en:f7d62b11</comment>
+  </data>
+  <data name="Archive_ResetAll" xml:space="preserve">
+    <value>[Réßét Âll ····]</value>
+    <comment>en:e1c51809</comment>
+  </data>
+  <data name="Archive_ResetAllHelp" xml:space="preserve">
+    <value>[Érâßé évérÿ ßtôréd léttér fôr thîß çhârâçtér. ··················]</value>
+    <comment>en:de90ff21</comment>
+  </data>
+  <data name="Archive_ResetQuestion" xml:space="preserve">
+    <value>[Réßét âll fôr thîß çhârâçtér? ············]</value>
+    <comment>en:2ca76389</comment>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>[Yéß ··]</value>
+    <comment>en:85a39ab3</comment>
+  </data>
+  <data name="Archive_SearchHint" xml:space="preserve">
+    <value>[Séârçh ßéndér, dâté, îtémß, bôdÿ ·············]</value>
+    <comment>en:e4574291</comment>
+  </data>
+  <data name="Archive_CategoryAll" xml:space="preserve">
+    <value>[Âll ··]</value>
+    <comment>en:a52ace42</comment>
+  </data>
+  <data name="Archive_CategoryFriends" xml:space="preserve">
+    <value>[Frîéndß ···]</value>
+    <comment>en:bd104d1b</comment>
+  </data>
+  <data name="Archive_CategoryGM" xml:space="preserve">
+    <value>[GM ··]</value>
+    <comment>en:b3910ba4</comment>
+  </data>
+  <data name="Archive_CategoryPurchases" xml:space="preserve">
+    <value>[Pürçhâßéß &amp; Réwârdß ········]</value>
+    <comment>en:0e04f4ce</comment>
+  </data>
+  <data name="Archive_CategoryOther" xml:space="preserve">
+    <value>[Öthér ({0}) ···]</value>
+    <comment>en:1af124d0</comment>
+  </data>
+  <data name="Archive_NoMatches" xml:space="preserve">
+    <value>[Nô éntrîéß mâtçh thé fîltér. ···········]</value>
+    <comment>en:b994e773</comment>
+  </data>
+  <data name="Archive_PickLetter" xml:space="preserve">
+    <value>[Pîçk â léttér frôm thé lîßt tô vîéw détâîlß. ··················]</value>
+    <comment>en:8cb0e692</comment>
+  </data>
+  <data name="Archive_From" xml:space="preserve">
+    <value>[Frôm ··]</value>
+    <comment>en:21819769</comment>
+  </data>
+  <data name="Archive_Date" xml:space="preserve">
+    <value>[Dâté ··]</value>
+    <comment>en:99c40ab4</comment>
+  </data>
+  <data name="Archive_Category" xml:space="preserve">
+    <value>[Çâtégôrÿ ···]</value>
+    <comment>en:292c06f0</comment>
+  </data>
+  <data name="Archive_Gil" xml:space="preserve">
+    <value>[Gîl ··]</value>
+    <comment>en:1c41c2a1</comment>
+  </data>
+  <data name="Archive_Attachments" xml:space="preserve">
+    <value>[Âttâçhméntß ····]</value>
+    <comment>en:634de114</comment>
+  </data>
+  <data name="Archive_Body" xml:space="preserve">
+    <value>[Bôdÿ ··]</value>
+    <comment>en:6ccaa641</comment>
+  </data>
+  <data name="Archive_ItemCount" xml:space="preserve">
+    <value>[{0} x{1} ··]</value>
+    <comment>en:01c87b98</comment>
+  </data>
+  <data name="Archive_BodyEmpty" xml:space="preserve">
+    <value>[(émptÿ) ···]</value>
+    <comment>en:d29a0939</comment>
+  </data>
+  <data name="Archive_BodyUnread" xml:space="preserve">
+    <value>[(ünréâd - ôpén léttér în gâmé tô çâptüré bôdÿ) ··················]</value>
+    <comment>en:67ca17f1</comment>
+  </data>
+  <data name="Archive_Selected" xml:space="preserve">
+    <value>[{0:N0} léttérß ßéléçtéd ·······]</value>
+    <comment>en:351462e0</comment>
+  </data>
+  <data name="Archive_Hidden" xml:space="preserve">
+    <value>[{0:N0} hîddén bÿ çürrént fîltér ··········]</value>
+    <comment>en:222d49c1</comment>
+  </data>
+  <data name="Archive_TotalGil" xml:space="preserve">
+    <value>[Tôtâl gîl ····]</value>
+    <comment>en:e30dfb92</comment>
+  </data>
+  <data name="Archive_TotalAttachments" xml:space="preserve">
+    <value>[Tôtâl âttâçhméntß ·······]</value>
+    <comment>en:d85b60e4</comment>
+  </data>
+  <data name="Archive_Senders" xml:space="preserve">
+    <value>[Séndérß ···]</value>
+    <comment>en:ba10639c</comment>
+  </data>
+  <data name="Archive_Range" xml:space="preserve">
+    <value>[Rângé ··]</value>
+    <comment>en:5de74a81</comment>
+  </data>
+  <data name="Archive_RangeValue" xml:space="preserve">
+    <value>[{0} tô {1} ··]</value>
+    <comment>en:c1e3e989</comment>
+  </data>
+  <data name="Archive_ExportSelected" xml:space="preserve">
+    <value>[Éxpôrt Séléçtéd ······]</value>
+    <comment>en:7065bfb9</comment>
+  </data>
+  <data name="Archive_ExportSelectedHelp" xml:space="preserve">
+    <value>[Sâvé ßéléçtéd léttérß tô â .md fîlé. ··············]</value>
+    <comment>en:66e8e8de</comment>
+  </data>
+  <data name="Archive_ClearSelection" xml:space="preserve">
+    <value>[Çléâr Séléçtîôn ······]</value>
+    <comment>en:c52ff5ea</comment>
+  </data>
+  <data name="Archive_DeleteSelected" xml:space="preserve">
+    <value>[Délété Séléçtéd ······]</value>
+    <comment>en:6662750e</comment>
+  </data>
+  <data name="Archive_DeleteSelectedHelp" xml:space="preserve">
+    <value>[Rémôvé âll ßéléçtéd éntrîéß frôm thé lôçâl ârçhîvé. ····················]</value>
+    <comment>en:f94a4666</comment>
+  </data>
+  <data name="Archive_DeleteSelectedQuestion" xml:space="preserve">
+    <value>[Délété {0:N0} ßéléçtéd éntrîéß? ··········]</value>
+    <comment>en:eea16e17</comment>
+  </data>
+  <data name="Archive_Export" xml:space="preserve">
+    <value>[Éxpôrt ··]</value>
+    <comment>en:36648955</comment>
+  </data>
+  <data name="Archive_ExportHelp" xml:space="preserve">
+    <value>[Sâvé thîß ßînglé léttér tô â .md fîlé. ···············]</value>
+    <comment>en:4a8fc32d</comment>
+  </data>
+  <data name="Archive_DeleteEntry" xml:space="preserve">
+    <value>[Délété frôm ârçhîvé ········]</value>
+    <comment>en:f1b0cbc8</comment>
+  </data>
+  <data name="Archive_DeleteEntryHelp" xml:space="preserve">
+    <value>[Rémôvé thîß éntrÿ frôm thé lôçâl ârçhîvé fîlé. ··················]</value>
+    <comment>en:89b760db</comment>
+  </data>
+  <data name="Archive_DeleteEntryQuestion" xml:space="preserve">
+    <value>[Délété thîß éntrÿ? ·······]</value>
+    <comment>en:9458c150</comment>
+  </data>
+  <data name="Chat_ExportNothing" xml:space="preserve">
+    <value>[nô éntrîéß tô éxpôrt. ········]</value>
+    <comment>en:56111c66</comment>
+  </data>
+  <data name="Chat_Exported" xml:space="preserve">
+    <value>[éxpôrtéd {0} éntrîéß tô {1} ········]</value>
+    <comment>en:07cb3124</comment>
+  </data>
+  <data name="Chat_ExportedOne" xml:space="preserve">
+    <value>[éxpôrtéd 1 éntrÿ tô {0} ········]</value>
+    <comment>en:421cb205</comment>
+  </data>
+  <data name="Chat_ExportFailed" xml:space="preserve">
+    <value>[éxpôrt fâîléd: {0} ······]</value>
+    <comment>en:aae317fc</comment>
+  </data>
+  <data name="Chat_ExportNotFound" xml:space="preserve">
+    <value>[éxpôrt fâîléd: éntrÿ nôt fôünd. ············]</value>
+    <comment>en:d8614bf4</comment>
+  </data>
+  <data name="Export_Title" xml:space="preserve">
+    <value>[Môgmâîl Ârçhîvé Éxpôrt ·········]</value>
+    <comment>en:f79aa0b0</comment>
+  </data>
+  <data name="Export_Field" xml:space="preserve">
+    <value>[{0}: {1} ··]</value>
+    <comment>en:fb62fe2a</comment>
+  </data>
+  <data name="Export_FieldHeader" xml:space="preserve">
+    <value>[{0}: ··]</value>
+    <comment>en:14159dd9</comment>
+  </data>
+  <data name="Export_Character" xml:space="preserve">
+    <value>[Çhârâçtér ····]</value>
+    <comment>en:1405a63e</comment>
+  </data>
+  <data name="Export_Exported" xml:space="preserve">
+    <value>[Éxpôrtéd ···]</value>
+    <comment>en:391065e4</comment>
+  </data>
+  <data name="Export_Entries" xml:space="preserve">
+    <value>[Éntrîéß ···]</value>
+    <comment>en:7cb76b4a</comment>
+  </data>
+  <data name="Export_Filter" xml:space="preserve">
+    <value>[Fîltér ··]</value>
+    <comment>en:638e249f</comment>
+  </data>
+  <data name="Export_FilterNone" xml:space="preserve">
+    <value>[(nôné) ··]</value>
+    <comment>en:552e4230</comment>
+  </data>
+  <data name="Export_FilterSingle" xml:space="preserve">
+    <value>[ßînglé éntrÿ ·····]</value>
+    <comment>en:98d733ba</comment>
+  </data>
+  <data name="Export_FilterSelection" xml:space="preserve">
+    <value>[ßéléçtîôn ({0}) ·····]</value>
+    <comment>en:f4105e22</comment>
+  </data>
+  <data name="Export_FilterCategory" xml:space="preserve">
+    <value>[çâtégôrÿ={0} ····]</value>
+    <comment>en:ce1e5d2d</comment>
+  </data>
+  <data name="Export_FilterSearch" xml:space="preserve">
+    <value>[ßéârçh="{0}" ····]</value>
+    <comment>en:48ffd61f</comment>
+  </data>
+  <data name="Export_UnknownSender" xml:space="preserve">
+    <value>[(ünknôwn ßéndér) ······]</value>
+    <comment>en:e980d3aa</comment>
+  </data>
+  <data name="Export_UnknownCharacter" xml:space="preserve">
+    <value>[(ünknôwn) ····]</value>
+    <comment>en:8fe7794d</comment>
+  </data>
+  <data name="Export_ItemCount" xml:space="preserve">
+    <value>[{0} x {1} ··]</value>
+    <comment>en:cae2c3d9</comment>
+  </data>
+  <data name="Export_BodyUnread" xml:space="preserve">
+    <value>[(ünréâd - bôdÿ nôt çâptüréd) ···········]</value>
+    <comment>en:64792f74</comment>
+  </data>
+  <data name="Item_WithSuffix" xml:space="preserve">
+    <value>[{0} {1} ··]</value>
+    <comment>en:10866a9d</comment>
+  </data>
+  <data name="Item_HQ" xml:space="preserve">
+    <value>[(HQ) ··]</value>
+    <comment>en:15ef0a7f</comment>
+  </data>
+  <data name="Item_Collectable" xml:space="preserve">
+    <value>[(Çôlléçtâblé) ·····]</value>
+    <comment>en:51d32858</comment>
+  </data>
+  <data name="Item_Fallback" xml:space="preserve">
+    <value>[Îtém#{0} ··]</value>
+    <comment>en:04af98b8</comment>
+  </data>
+  <data name="Info_TabChangelog" xml:space="preserve">
+    <value>[Çhângélôg ····]</value>
+    <comment>en:ead07c84</comment>
+  </data>
+  <data name="Info_TabLogs" xml:space="preserve">
+    <value>[Lôgß ··]</value>
+    <comment>en:ea2100dc</comment>
+  </data>
+  <data name="Info_TabCredits" xml:space="preserve">
+    <value>[Çrédîtß ···]</value>
+    <comment>en:2a6b24ad</comment>
+  </data>
+  <data name="Info_Page" xml:space="preserve">
+    <value>[Pâgé {0} ôf {1} ····]</value>
+    <comment>en:da914a2a</comment>
+  </data>
+  <data name="Info_From" xml:space="preserve">
+    <value>[Frôm ··]</value>
+    <comment>en:21819769</comment>
+  </data>
+  <data name="Info_To" xml:space="preserve">
+    <value>[Tô ··]</value>
+    <comment>en:f4b06ef6</comment>
+  </data>
+  <data name="Info_Subject" xml:space="preserve">
+    <value>[Sübjéçt ···]</value>
+    <comment>en:68971283</comment>
+  </data>
+  <data name="Common_Number" xml:space="preserve">
+    <value>[{0:N0} ··]</value>
+    <comment>en:db3bb148</comment>
+  </data>
+</root>
